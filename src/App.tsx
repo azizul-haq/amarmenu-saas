@@ -18,6 +18,11 @@ const SetPasswordPage = lazy(() => import("./pages/public/SetPasswordPage"));
 const RestaurantDashboard = lazy(() => import("./pages/restaurant/Dashboard"));
 const AdminLogin = lazy(() => import("./pages/admin/LoginPage"));
 const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
+const AdminDashboardHome = lazy(() => import("./pages/admin/DashboardHome"));
+const AdminPendingRequests = lazy(() => import("./pages/admin/PendingRequests"));
+const AdminAllRestaurants = lazy(() => import("./pages/admin/AllRestaurants"));
+const AdminBilling = lazy(() => import("./pages/admin/Billing"));
+const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
 const CustomerMenu = lazy(() => import("./pages/customer/CustomerMenu"));
 const OrderStatusPage = lazy(() => import("./pages/customer/OrderStatusPage"));
 
@@ -62,13 +67,19 @@ function AppContent() {
           {/* Admin Panel Routes - Protected */}
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route
-            path="/admin/*"
+            path="/admin"
             element={
               <ProtectedRoute allowedRoles={["super_admin"]} fallbackPath="/admin/login">
                 <AdminDashboard />
               </ProtectedRoute>
             }
-          />
+          >
+            <Route index element={<AdminDashboardHome />} />
+            <Route path="requests" element={<AdminPendingRequests />} />
+            <Route path="restaurants" element={<AdminAllRestaurants />} />
+            <Route path="billing" element={<AdminBilling />} />
+            <Route path="analytics" element={<AdminAnalytics />} />
+          </Route>
 
           {/* Customer Ordering Route */}
           <Route path="/menu/:slug" element={<CustomerMenu />} />

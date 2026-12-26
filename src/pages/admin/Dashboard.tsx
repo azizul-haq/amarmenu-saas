@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import {
   useNavigate,
-  Routes,
-  Route,
+  Outlet,
   Link,
   useLocation,
 } from "react-router-dom";
@@ -24,11 +23,6 @@ import {
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../config/supabase";
-import DashboardHome from "./DashboardHome";
-import PendingRequests from "./PendingRequests";
-import AllRestaurants from "./AllRestaurants";
-import Analytics from "./Analytics";
-import Billing from "./Billing";
 import { RoleBasedSearchBar } from "../../components/common/RoleBasedSearchBar";
 
 interface NavGroup {
@@ -212,41 +206,16 @@ const AdminDashboard: React.FC = () => {
         } ${isCollapsed ? "lg:w-20" : "lg:w-64"}`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80 bg-[#0B0F0C]">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
           <Link
             to="/admin"
             className="flex items-center space-x-3 overflow-hidden"
           >
-            <div className="w-9 h-9 rounded-xl bg-[#0B0F0C] border border-white/15 flex items-center justify-center flex-shrink-0">
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="9.5"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                />
-                <path
-                  d="M6.5 13.5C8.5 10.5 11.5 10.5 13.5 8.5C14.8 7.2 16 7 17.5 7.5"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-                <path
-                  d="M7 16.5C9 13.8 12 13.8 14 11.8C15.3 10.5 16.5 10.2 18 10.8"
-                  stroke="#FFFFFF"
-                  strokeWidth="2.2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="AmarMenu"
+              className="w-9 h-9 rounded-full flex-shrink-0"
+            />
             {!isCollapsed && (
               <div className="truncate">
                 <span className="font-bold text-base text-white tracking-tight block truncate leading-tight">
@@ -419,13 +388,7 @@ const AdminDashboard: React.FC = () => {
 
         {/* Dynamic Canvas */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <Routes>
-            <Route index element={<DashboardHome />} />
-            <Route path="requests" element={<PendingRequests />} />
-            <Route path="restaurants" element={<AllRestaurants />} />
-            <Route path="billing" element={<Billing />} />
-            <Route path="analytics" element={<Analytics />} />
-          </Routes>
+          <Outlet />
         </main>
       </div>
 

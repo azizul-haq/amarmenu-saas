@@ -349,28 +349,26 @@ export const Billing: React.FC = () => {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<RefreshCw className={`w-4 h-4 ${sweeping ? "animate-spin" : ""}`} />}
+          <button
+            type="button"
             onClick={handleRunSweep}
             disabled={sweeping}
-            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
             title="Scan subscriptions and assign grace period or auto-lock suspended accounts"
           >
-            {sweeping ? "Sweeping..." : "Run Grace & Lock Sweep"}
-          </Button>
+            <RefreshCw className={`w-4 h-4 ${sweeping ? "animate-spin" : ""}`} />
+            <span>{sweeping ? "Sweeping..." : "Run Grace & Lock Sweep"}</span>
+          </button>
 
-          <Button
-            variant="outline"
-            size="sm"
-            icon={<Download className="w-4 h-4" />}
+          <button
+            type="button"
             onClick={() => exportSubscriptionInvoicesCSV(overview?.invoices || [])}
             disabled={!overview?.invoices.length}
-            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
           >
-            Export Invoices CSV
-          </Button>
+            <Download className="w-4 h-4" />
+            <span>Export Invoices CSV</span>
+          </button>
         </div>
       </div>
 

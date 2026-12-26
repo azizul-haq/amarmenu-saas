@@ -48,7 +48,7 @@ export const Analytics: React.FC = () => {
   const [preset, setPreset] = useState<"7" | "30" | "90" | "all" | "custom">("30");
   const [customStart, setCustomStart] = useState<string>("");
   const [customEnd, setCustomEnd] = useState<string>("");
-  const [activeTab, setActiveTab] = useState<"sales" | "restaurants">("sales");
+  const [activeTab, setActiveTab] = useState<"sales" | "restaurants" | "channels">("sales");
 
   const calculateDateBounds = useCallback(
     (p: "7" | "30" | "90" | "all" | "custom") => {
@@ -223,16 +223,15 @@ export const Analytics: React.FC = () => {
             </button>
           </div>
 
-          <Button
-            icon={<Download className="w-4 h-4" />}
+          <button
+            type="button"
             onClick={handleExportCSV}
-            variant="outline"
-            size="sm"
             disabled={!data}
-            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900 text-xs font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
           >
-            Export Report CSV
-          </Button>
+            <Download className="w-4 h-4" />
+            <span>Export Report CSV</span>
+          </button>
         </div>
       </div>
 
@@ -358,6 +357,7 @@ export const Analytics: React.FC = () => {
       {/* Analytics Section Tabs */}
       <div className="flex border-b border-slate-200 space-x-6 text-sm font-semibold">
         <button
+          type="button"
           onClick={() => setActiveTab("sales")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "sales"
@@ -366,9 +366,10 @@ export const Analytics: React.FC = () => {
           }`}
         >
           <TrendingUp className="w-4 h-4" />
-          Sales &amp; Channels
+          Sales &amp; Payments
         </button>
         <button
+          type="button"
           onClick={() => setActiveTab("restaurants")}
           className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "restaurants"
@@ -379,9 +380,21 @@ export const Analytics: React.FC = () => {
           <Store className="w-4 h-4" />
           Restaurants &amp; Cities
         </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("channels")}
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+            activeTab === "channels"
+              ? "border-slate-900 text-slate-900"
+              : "border-transparent text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <Layers className="w-4 h-4" />
+          Ordering Channels
+        </button>
       </div>
 
-      {/* TAB 1: SALES & CHANNELS */}
+      {/* TAB 1: SALES & PAYMENTS */}
       {activeTab === "sales" && (
         <div className="space-y-6">
           {/* Main Charts: Daily GMV Trend & Payment Methods */}
@@ -480,35 +493,6 @@ export const Analytics: React.FC = () => {
           )}
         </Card>
       </div>
-
-          {/* Order Channels Breakdown */}
-          <Card className="p-5">
-            <div className="flex items-center justify-between mb-4">
-              <div>
-                <h3 className="text-base font-bold text-text flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-slate-700" />
-                  Platform Ordering Channels
-                </h3>
-                <p className="text-xs text-text-secondary">Dine-in QR scans vs Counter / POS orders</p>
-              </div>
-            </div>
-
-            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-              {data?.order_types.map((ot) => (
-                <div key={ot.type} className="p-4 bg-bg-subtle rounded-xl border border-slate-200">
-                  <span className="text-xs font-semibold text-slate-700 uppercase">
-                    {ot.type === "qr" ? "Dine-In QR" : ot.type === "counter" ? "Counter / POS" : ot.type}
-                  </span>
-                  <div className="text-xl font-bold text-text mt-1 tracking-tight tabular-nums">
-                    {formatCurrency(ot.gmv)}
-                  </div>
-                  <p className="text-xs text-text-secondary mt-1 tabular-nums">
-                    {ot.count} orders completed
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Card>
         </div>
       )}
 
@@ -618,6 +602,37 @@ export const Analytics: React.FC = () => {
           )}
         </Card>
         </div>
+      )}
+
+      {/* TAB 3: ORDERING CHANNELS */}
+      {activeTab === "channels" && (
+        <Card className="p-5 border border-slate-200 bg-white">
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h3 className="text-base font-bold text-text flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-slate-700" />
+                Platform Ordering Channels
+              </h3>
+              <p className="text-xs text-text-secondary">Dine-in QR scans vs Counter / POS orders</p>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {data?.order_types.map((ot) => (
+              <div key={ot.type} className="p-4 bg-bg-subtle rounded-xl border border-slate-200">
+                <span className="text-xs font-semibold text-slate-700 uppercase">
+                  {ot.type === "qr" ? "Dine-In QR" : ot.type === "counter" ? "Counter / POS" : ot.type}
+                </span>
+                <div className="text-xl font-bold text-text mt-1 tracking-tight tabular-nums">
+                  {formatCurrency(ot.gmv)}
+                </div>
+                <p className="text-xs text-text-secondary mt-1 tabular-nums">
+                  {ot.count} orders completed
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
       )}
     </div>
   );

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, Suspense } from "react";
 import {
   useNavigate,
   Outlet,
@@ -24,6 +24,7 @@ import {
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../config/supabase";
 import { RoleBasedSearchBar } from "../../components/common/RoleBasedSearchBar";
+import { Loading } from "../../components/ui";
 
 interface NavGroup {
   title: string;
@@ -388,7 +389,15 @@ const AdminDashboard: React.FC = () => {
 
         {/* Dynamic Canvas */}
         <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
-          <Outlet />
+          <Suspense
+            fallback={
+              <div className="py-16 flex items-center justify-center">
+                <Loading text="Loading view..." />
+              </div>
+            }
+          >
+            <Outlet />
+          </Suspense>
         </main>
       </div>
 

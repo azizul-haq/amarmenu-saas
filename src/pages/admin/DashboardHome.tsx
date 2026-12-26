@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   Store as StoreIcon,
   FileText,
@@ -53,6 +53,7 @@ interface PlatformStats {
 }
 
 const DashboardHome: React.FC = () => {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [stats, setStats] = useState<PlatformStats | null>(null);
 
@@ -259,8 +260,9 @@ const DashboardHome: React.FC = () => {
 
         {/* Quick Action Navigation Buttons */}
         <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
-          <Link
-            to="/admin/requests"
+          <button
+            type="button"
+            onClick={() => navigate("/admin/requests")}
             className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all"
           >
             <FileText className="w-4 h-4" />
@@ -270,23 +272,25 @@ const DashboardHome: React.FC = () => {
                 {stats.pendingRequests}
               </span>
             )}
-          </Link>
+          </button>
 
-          <Link
-            to="/admin/restaurants"
+          <button
+            type="button"
+            onClick={() => navigate("/admin/restaurants")}
             className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
           >
             <StoreIcon className="w-4 h-4 text-slate-600" />
             <span>All Restaurants</span>
-          </Link>
+          </button>
 
-          <Link
-            to="/admin/analytics"
+          <button
+            type="button"
+            onClick={() => navigate("/admin/analytics")}
             className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
           >
             <TrendingUp className="w-4 h-4 text-slate-600" />
             <span>Full Analytics</span>
-          </Link>
+          </button>
         </div>
       </div>
 
@@ -306,13 +310,14 @@ const DashboardHome: React.FC = () => {
               </p>
             </div>
           </div>
-          <Link
-            to="/admin/requests"
+          <button
+            type="button"
+            onClick={() => navigate("/admin/requests")}
             className="hidden sm:inline-flex items-center space-x-1.5 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl transition-colors shadow-xs"
           >
             <span>Review Now</span>
             <ChevronRight className="w-3.5 h-3.5" />
-          </Link>
+          </button>
         </div>
       )}
 
@@ -426,13 +431,14 @@ const DashboardHome: React.FC = () => {
                   Latest onboarding applications awaiting review
                 </p>
               </div>
-              <Link
-                to="/admin/requests"
+              <button
+                type="button"
+                onClick={() => navigate("/admin/requests")}
                 className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center space-x-1"
               >
                 <span>View All</span>
                 <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
+              </button>
             </div>
 
             {stats.recentRequests.length === 0 ? (
@@ -451,16 +457,17 @@ const DashboardHome: React.FC = () => {
                       <p className="font-bold text-xs text-slate-900">
                         {req.restaurant_name}
                       </p>
-                      <p className="text-[11px] text-slate-500 mt-0.5">
+                      <p className="text-[11px] text-slate-600 mt-0.5">
                         {req.owner_name} • {req.city || "Dhaka"} • 📞 {req.owner_phone}
                       </p>
                     </div>
-                    <Link
-                      to="/admin/requests"
-                      className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-[11px] transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => navigate("/admin/requests")}
+                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[11px] transition-colors"
                     >
                       Review
-                    </Link>
+                    </button>
                   </div>
                 ))}
               </div>
@@ -481,13 +488,14 @@ const DashboardHome: React.FC = () => {
                   Subscriptions expiring in 7 days or overdue in grace period
                 </p>
               </div>
-              <Link
-                to="/admin/billing"
+              <button
+                type="button"
+                onClick={() => navigate("/admin/billing")}
                 className="text-xs font-semibold text-indigo-600 hover:text-indigo-700 flex items-center space-x-1"
               >
                 <span>Billing Center</span>
                 <ChevronRight className="w-3.5 h-3.5" />
-              </Link>
+              </button>
             </div>
 
             {stats.restaurantsAtRisk.length === 0 ? (
@@ -521,17 +529,91 @@ const DashboardHome: React.FC = () => {
                         )}
                       </p>
                     </div>
-                    <Link
-                      to="/admin/billing"
+                    <button
+                      type="button"
+                      onClick={() => navigate("/admin/billing")}
                       className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[11px] transition-colors"
                     >
                       Manage
-                    </Link>
+                    </button>
                   </div>
                 ))}
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Operational Modules Shortcut Grid */}
+      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
+        <h3 className="text-base font-bold text-slate-900 mb-4">
+          Platform Operations &amp; Quick Navigation
+        </h3>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <button
+            type="button"
+            onClick={() => navigate("/admin/requests")}
+            className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50/80 transition-all group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-2 group-hover:scale-105 transition-transform">
+              <FileText className="w-5 h-5" />
+            </div>
+            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
+              Onboarding Queue
+            </h4>
+            <p className="text-[11px] text-slate-600">
+              Verify licenses, approve restaurants, issue credentials.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/admin/restaurants")}
+            className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50/80 transition-all group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-2 group-hover:scale-105 transition-transform">
+              <StoreIcon className="w-5 h-5" />
+            </div>
+            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
+              Tenant Management
+            </h4>
+            <p className="text-[11px] text-slate-600">
+              View branches, suspend/activate, inspect menus.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/admin/billing")}
+            className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50/80 transition-all group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 mb-2 group-hover:scale-105 transition-transform">
+              <CreditCard className="w-5 h-5" />
+            </div>
+            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
+              SaaS Subscriptions
+            </h4>
+            <p className="text-[11px] text-slate-600">
+              Plans, verify bKash TrxIDs, unlock accounts, MRR tracking.
+            </p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => navigate("/admin/analytics")}
+            className="text-left p-4 rounded-xl border border-slate-200 hover:border-slate-400 hover:bg-slate-50/80 transition-all group"
+          >
+            <div className="w-9 h-9 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-600 mb-2 group-hover:scale-105 transition-transform">
+              <TrendingUp className="w-5 h-5" />
+            </div>
+            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
+              Platform Analytics
+            </h4>
+            <p className="text-[11px] text-slate-600">
+              Leaderboards, regional breakdown, GMV trends.
+            </p>
+          </button>
         </div>
       </div>
     </div>

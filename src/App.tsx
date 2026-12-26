@@ -14,15 +14,17 @@ import LoginPage from "./pages/public/LoginPage";
 const RegisterPage = lazy(() => import("./pages/public/RegisterPage"));
 const SetPasswordPage = lazy(() => import("./pages/public/SetPasswordPage"));
 
+// Super Admin portal (static imports for instant SPA transitions with zero Suspense flash)
+import AdminDashboard from "./pages/admin/Dashboard";
+import AdminDashboardHome from "./pages/admin/DashboardHome";
+import AdminPendingRequests from "./pages/admin/PendingRequests";
+import AdminAllRestaurants from "./pages/admin/AllRestaurants";
+import AdminBilling from "./pages/admin/Billing";
+import AdminAnalytics from "./pages/admin/Analytics";
+
 // Code-split dashboards & ordering flows
 const RestaurantDashboard = lazy(() => import("./pages/restaurant/Dashboard"));
 const AdminLogin = lazy(() => import("./pages/admin/LoginPage"));
-const AdminDashboard = lazy(() => import("./pages/admin/Dashboard"));
-const AdminDashboardHome = lazy(() => import("./pages/admin/DashboardHome"));
-const AdminPendingRequests = lazy(() => import("./pages/admin/PendingRequests"));
-const AdminAllRestaurants = lazy(() => import("./pages/admin/AllRestaurants"));
-const AdminBilling = lazy(() => import("./pages/admin/Billing"));
-const AdminAnalytics = lazy(() => import("./pages/admin/Analytics"));
 const CustomerMenu = lazy(() => import("./pages/customer/CustomerMenu"));
 const OrderStatusPage = lazy(() => import("./pages/customer/OrderStatusPage"));
 

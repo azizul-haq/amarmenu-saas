@@ -357,14 +357,9 @@ const RestaurantDashboard: React.FC = () => {
               )}
             </div>
             {!isCollapsed && (
-              <div className="truncate">
-                <span className="font-bold text-base text-white tracking-tight block truncate">
-                  {restaurant?.name || "AmarMenu"}
-                </span>
-                <span className="text-xs text-orange-400 font-medium block truncate">
-                  {restaurant?.slug ? `@${restaurant.slug}` : "Food SaaS BD"}
-                </span>
-              </div>
+              <span className="font-bold text-base text-white tracking-tight truncate">
+                {restaurant?.name || "AmarMenu"}
+              </span>
             )}
           </Link>
 

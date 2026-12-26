@@ -151,7 +151,7 @@ export const VoidOrderModal: React.FC<VoidOrderModalProps> = ({
           {/* Manager PIN */}
           <div>
             <label className="block text-xs font-semibold text-gray-700 mb-1 flex items-center gap-1">
-              <Lock className="w-3.5 h-3.5 text-gray-500" />
+              <Lock className="w-3.5 h-3.5 text-slate-600" />
               <span>Manager Security PIN (4-6 Digits)</span>
               <span className="text-red-500">*</span>
             </label>
@@ -164,7 +164,7 @@ export const VoidOrderModal: React.FC<VoidOrderModalProps> = ({
               required
               className="w-full px-3 py-2.5 border border-gray-300 rounded-lg text-lg tracking-widest text-center font-bold font-mono focus:ring-2 focus:ring-red-500 focus:border-red-500"
             />
-            <p className="text-[11px] text-gray-500 mt-1">
+            <p className="text-[11px] text-slate-600 mt-1">
               Authorized manager or owner 4–6 digit security PIN.
             </p>
           </div>

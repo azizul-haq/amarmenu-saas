@@ -327,7 +327,7 @@ const CustomerMenuContent: React.FC = () => {
                 <h1 className="font-bold text-base text-gray-900 leading-tight">
                   {lang === "bn" && restaurant.name_bn ? restaurant.name_bn : restaurant.name}
                 </h1>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-600">
                   {restaurant.restaurant_type || "Restaurant"}
                 </p>
               </div>
@@ -352,7 +352,7 @@ const CustomerMenuContent: React.FC = () => {
                   type="button"
                   onClick={() => setLang("en")}
                   className={`px-2.5 py-1 rounded-md transition-all ${
-                    lang === "en" ? "bg-white text-accent shadow-sm" : "text-gray-500 hover:text-gray-900"
+                    lang === "en" ? "bg-white text-accent shadow-sm" : "text-slate-600 hover:text-gray-900"
                   }`}
                 >
                   EN
@@ -361,7 +361,7 @@ const CustomerMenuContent: React.FC = () => {
                   type="button"
                   onClick={() => setLang("bn")}
                   className={`px-2.5 py-1 rounded-md transition-all ${
-                    lang === "bn" ? "bg-white text-accent shadow-sm" : "text-gray-500 hover:text-gray-900"
+                    lang === "bn" ? "bg-white text-accent shadow-sm" : "text-slate-600 hover:text-gray-900"
                   }`}
                 >
                   বাং
@@ -372,7 +372,7 @@ const CustomerMenuContent: React.FC = () => {
 
           {/* Search Bar */}
           <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
             <input
               type="text"
               placeholder={lang === "bn" ? "খাবার খুঁজুন..." : "Search for dishes..."}
@@ -417,7 +417,7 @@ const CustomerMenuContent: React.FC = () => {
         {filteredItems.length === 0 ? (
           <div className="text-center py-20">
             <Package className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500 font-medium text-sm">
+            <p className="text-slate-600 font-medium text-sm">
               {lang === "bn" ? "কোন খাবার পাওয়া যায়নি" : "No items found"}
             </p>
           </div>
@@ -484,7 +484,7 @@ const CustomerMenuContent: React.FC = () => {
                         {lang === "bn" && item.name_bn ? item.name_bn : item.name}
                       </h3>
                       {(item.description || item.description_bn) && (
-                        <p className="text-[11px] text-gray-500 line-clamp-2 mt-0.5 leading-relaxed">
+                        <p className="text-[11px] text-slate-600 line-clamp-2 mt-0.5 leading-relaxed">
                           {lang === "bn" && item.description_bn
                             ? item.description_bn
                             : item.description}
@@ -496,7 +496,7 @@ const CustomerMenuContent: React.FC = () => {
                   <div className="p-3 pt-0">
                     <div className="flex items-center justify-between mt-2 pt-2 border-t border-gray-50">
                       <div>
-                        <span className="text-[10px] text-gray-400 block leading-tight">
+                        <span className="text-[10px] text-slate-600 block leading-tight">
                           {hasVariations ? (lang === "bn" ? "শুরু" : "Starts at") : ""}
                         </span>
                         <p className="font-extrabold text-sm text-gray-900">
@@ -674,7 +674,7 @@ const CartModal: React.FC<CartModalProps> = ({
         {cart.length === 0 ? (
           <div className="text-center py-10">
             <ShoppingCart className="w-14 h-14 text-gray-300 mx-auto mb-3" />
-            <p className="text-gray-500 font-medium text-sm">
+            <p className="text-slate-600 font-medium text-sm">
               {lang === "bn" ? "আপনার কার্ট সম্পূর্ণ খালি" : "Your cart is empty"}
             </p>
           </div>
@@ -691,7 +691,7 @@ const CartModal: React.FC<CartModalProps> = ({
                       {lang === "bn" && item.name_bn ? item.name_bn : item.name}
                     </h4>
                     {item.selectedSize && (
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-[11px] text-slate-600">
                         {lang === "bn" ? "সাইজ: " : "Size: "}
                         {lang === "bn" && item.selectedSize.name_bn
                           ? item.selectedSize.name_bn
@@ -699,7 +699,7 @@ const CartModal: React.FC<CartModalProps> = ({
                       </p>
                     )}
                     {item.selectedAddons.length > 0 && (
-                      <p className="text-[11px] text-gray-500">
+                      <p className="text-[11px] text-slate-600">
                         +{" "}
                         {item.selectedAddons
                           .map((a) => (lang === "bn" && a.name_bn ? a.name_bn : a.name))
@@ -737,7 +737,7 @@ const CartModal: React.FC<CartModalProps> = ({
                     <button
                       type="button"
                       onClick={() => removeItem(item.cartKey)}
-                      className="p-1.5 text-gray-400 hover:text-error hover:bg-red-50 rounded-lg transition-colors active:scale-95"
+                      className="p-1.5 text-slate-600 hover:text-error hover:bg-red-50 rounded-lg transition-colors active:scale-95"
                       title="Remove"
                       aria-label="Remove item"
                     >
@@ -846,7 +846,7 @@ const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
         )}
 
         {(item.description || item.description_bn) && (
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-slate-600">
             {lang === "bn" && item.description_bn ? item.description_bn : item.description}
           </p>
         )}
@@ -931,7 +931,7 @@ const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
           </div>
 
           <div className="text-right">
-            <span className="text-[10px] text-gray-400 block leading-tight">
+            <span className="text-[10px] text-slate-600 block leading-tight">
               {lang === "bn" ? "মোট মূল্য" : "Total"}
             </span>
             <span className="font-extrabold text-base text-gray-900">
@@ -1225,7 +1225,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             {tablesLoading ? (
-              <div className="py-6 flex flex-col items-center justify-center text-gray-400 text-xs">
+              <div className="py-6 flex flex-col items-center justify-center text-slate-600 text-xs">
                 <div className="w-5 h-5 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mb-2" />
                 <span>{lang === "bn" ? "টেবিল লোড হচ্ছে..." : "Loading tables..."}</span>
               </div>
@@ -1314,7 +1314,7 @@ const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
 
                 {/* Status legend & Selection indicator */}
-                <div className="flex items-center justify-between pt-1 border-t border-gray-200/70 text-[10px] text-gray-500">
+                <div className="flex items-center justify-between pt-1 border-t border-gray-200/70 text-[10px] text-slate-600">
                   <div className="flex items-center gap-3">
                     <span className="flex items-center gap-1">
                       <span className="w-2 h-2 rounded-full bg-emerald-500" />

@@ -393,7 +393,7 @@ export const StaffPage: React.FC = () => {
           className={`flex items-center gap-2 py-3 px-5 border-b-2 font-bold text-sm transition-all ${
             activeTab === "directory"
               ? "border-orange-500 text-orange-600 bg-orange-50/50"
-              : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300"
+              : "border-transparent text-slate-600 hover:text-gray-800 hover:border-gray-300"
           }`}
         >
           <Users className="w-4 h-4" />
@@ -410,7 +410,7 @@ export const StaffPage: React.FC = () => {
             className={`flex items-center gap-2 py-3 px-5 border-b-2 font-bold text-sm transition-all ${
               activeTab === "activity"
                 ? "border-orange-500 text-orange-600 bg-orange-50/50"
-                : "border-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300"
+                : "border-transparent text-slate-600 hover:text-gray-800 hover:border-gray-300"
             }`}
           >
             <Activity className="w-4 h-4" />
@@ -476,7 +476,7 @@ export const StaffPage: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/75 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <tr className="border-b border-slate-200 bg-slate-50/75 text-xs font-semibold text-slate-700 uppercase tracking-wider">
                 <th className="py-3 px-4">Staff Member</th>
                 <th className="py-3 px-4">Role</th>
                 <th className="py-3 px-4">Contact Info</th>
@@ -515,7 +515,7 @@ export const StaffPage: React.FC = () => {
                     </td>
                     <td className="py-3.5 px-4 text-xs text-slate-600">
                       <div>{member.phone || "—"}</div>
-                      <div className="text-slate-400">{member.email || "—"}</div>
+                      <div className="text-slate-600">{member.email || "—"}</div>
                     </td>
                     <td className="py-3.5 px-4">
                       {member.is_active ? (
@@ -587,7 +587,7 @@ export const StaffPage: React.FC = () => {
                           </button>
                         </div>
                       ) : (
-                        <span className="text-xs text-slate-400">Read-only</span>
+                        <span className="text-xs text-slate-600">Read-only</span>
                       )}
                     </td>
                   </tr>
@@ -615,7 +615,7 @@ export const StaffPage: React.FC = () => {
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Role Filter */}
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                         Filter by Role
                       </label>
                       <select
@@ -634,7 +634,7 @@ export const StaffPage: React.FC = () => {
 
                     {/* Staff Member Filter */}
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                         Filter by Staff Member
                       </label>
                       <select
@@ -653,7 +653,7 @@ export const StaffPage: React.FC = () => {
 
                     {/* Date Range Filter */}
                     <div>
-                      <label className="block text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-1">
+                      <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
                         Date Range
                       </label>
                       <div className="flex items-center gap-1 bg-gray-100 p-1 rounded-xl">
@@ -702,15 +702,15 @@ export const StaffPage: React.FC = () => {
                 </div>
 
                 {teamLogsLoading ? (
-                  <div className="py-16 flex flex-col items-center justify-center text-gray-400 text-xs">
+                  <div className="py-16 flex flex-col items-center justify-center text-slate-600 text-xs">
                     <div className="w-6 h-6 border-2 border-orange-500 border-t-transparent rounded-full animate-spin mb-2" />
                     <span>Loading team activity logs...</span>
                   </div>
                 ) : teamLogs.length === 0 ? (
-                  <div className="py-16 text-center text-gray-400 p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
+                  <div className="py-16 text-center text-slate-600 p-6 bg-slate-50 rounded-2xl border border-dashed border-slate-200">
                     <Activity className="w-8 h-8 mx-auto mb-2 text-slate-300" />
                     <p className="text-xs font-semibold text-gray-600">No activity logs found</p>
-                    <p className="text-[11px] text-gray-400 mt-1">
+                    <p className="text-[11px] text-slate-600 mt-1">
                       Try adjusting the date range or filters above. When staff process orders, manage shifts, or update menu stock, their activities appear here.
                     </p>
                   </div>
@@ -718,7 +718,7 @@ export const StaffPage: React.FC = () => {
                   <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse text-xs">
                       <thead>
-                        <tr className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                        <tr className="border-b border-slate-200 bg-slate-50/75 text-[11px] font-bold text-slate-700 uppercase tracking-wider">
                           <th className="py-2.5 px-3">Actor</th>
                           <th className="py-2.5 px-3">Action</th>
                           <th className="py-2.5 px-3">Summary</th>
@@ -740,7 +740,7 @@ export const StaffPage: React.FC = () => {
                             <td className="py-3 px-3 font-medium text-gray-900">
                               {log.summary}
                             </td>
-                            <td className="py-3 px-3 text-gray-500 whitespace-nowrap">
+                            <td className="py-3 px-3 text-slate-600 whitespace-nowrap">
                               {formatDateTime(log.created_at)}
                             </td>
                           </tr>
@@ -796,7 +796,7 @@ export const StaffPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-slate-400 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
+                  className="text-slate-600 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   tabIndex={-1}
                 >
@@ -896,7 +896,7 @@ export const StaffPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Login Phone / Identifier
               </label>
               <div className="p-2.5 bg-slate-50 border border-slate-200 rounded font-mono text-sm text-slate-800">
@@ -905,7 +905,7 @@ export const StaffPage: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">
+              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Temporary Password
               </label>
               <div className="flex items-center gap-2">

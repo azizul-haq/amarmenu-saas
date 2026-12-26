@@ -194,7 +194,7 @@ const OrderStatusPage: React.FC = () => {
             <button
               onClick={() => setLang("en")}
               className={`px-2.5 py-1 rounded-md transition-all ${
-                lang === "en" ? "bg-white text-accent shadow-sm" : "text-gray-500 hover:text-gray-900"
+                lang === "en" ? "bg-white text-accent shadow-sm" : "text-slate-600 hover:text-gray-900"
               }`}
             >
               EN
@@ -202,7 +202,7 @@ const OrderStatusPage: React.FC = () => {
             <button
               onClick={() => setLang("bn")}
               className={`px-2.5 py-1 rounded-md transition-all ${
-                lang === "bn" ? "bg-white text-accent shadow-sm" : "text-gray-500 hover:text-gray-900"
+                lang === "bn" ? "bg-white text-accent shadow-sm" : "text-slate-600 hover:text-gray-900"
               }`}
             >
               বাং
@@ -225,8 +225,8 @@ const OrderStatusPage: React.FC = () => {
             {lang === "bn" && restaurant.name_bn ? restaurant.name_bn : restaurant.name}
           </h1>
           {restaurant.address && (
-            <p className="text-xs text-gray-500 mt-1 flex items-center justify-center gap-1">
-              <MapPin className="w-3.5 h-3.5 text-gray-400" />
+            <p className="text-xs text-slate-600 mt-1 flex items-center justify-center gap-1">
+              <MapPin className="w-3.5 h-3.5 text-slate-600" />
               <span>{restaurant.address}</span>
             </p>
           )}
@@ -234,7 +234,7 @@ const OrderStatusPage: React.FC = () => {
           {/* Order Number & Table Badge */}
           <div className="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-center gap-3">
             <div className="inline-flex items-center gap-2 bg-gray-100 px-3 py-1.5 rounded-lg">
-              <span className="text-xs text-gray-500 font-medium">
+              <span className="text-xs text-slate-600 font-medium">
                 {lang === "bn" ? "অর্ডার নং:" : "Order:"}
               </span>
               <span className="font-mono font-bold text-sm text-gray-900">
@@ -242,7 +242,7 @@ const OrderStatusPage: React.FC = () => {
               </span>
               <button
                 onClick={handleCopyOrderNumber}
-                className="text-gray-400 hover:text-accent transition-colors"
+                className="text-slate-600 hover:text-accent transition-colors"
                 title="Copy order number"
               >
                 {copied ? <Check className="w-3.5 h-3.5 text-success" /> : <Copy className="w-3.5 h-3.5" />}
@@ -282,7 +282,7 @@ const OrderStatusPage: React.FC = () => {
               <h2 className="text-base font-bold text-gray-900">
                 {lang === "bn" ? "লাইভ অর্ডার ট্র্যাকিং" : "Live Order Status"}
               </h2>
-              <div className="flex items-center gap-1.5 text-xs text-gray-400 font-medium">
+              <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
                 <span>{lang === "bn" ? "লাইভ আপডেট" : "Live Updates"}</span>
               </div>
@@ -311,19 +311,19 @@ const OrderStatusPage: React.FC = () => {
                             ? "bg-accent text-white"
                             : isCurrent
                             ? "bg-accent text-white ring-4 ring-accent/20 animate-pulse"
-                            : "bg-gray-100 text-gray-400 border-2 border-gray-200"
+                            : "bg-gray-100 text-slate-600 border-2 border-gray-200"
                         }`}
                       >
                         <step.icon className="w-5 h-5" />
                       </div>
                       <p
                         className={`text-xs font-bold mt-2 leading-tight ${
-                          isCurrent ? "text-accent" : isDone ? "text-gray-900" : "text-gray-400"
+                          isCurrent ? "text-accent" : isDone ? "text-gray-900" : "text-slate-600"
                         }`}
                       >
                         {step.title}
                       </p>
-                      <p className="text-[10px] text-gray-400 mt-0.5 hidden sm:block">
+                      <p className="text-[10px] text-slate-600 mt-0.5 hidden sm:block">
                         {step.desc}
                       </p>
                     </div>
@@ -395,7 +395,7 @@ const OrderStatusPage: React.FC = () => {
 
                   {/* Size variant */}
                   {item.selected_size && (
-                    <p className="text-xs text-gray-500 pl-6">
+                    <p className="text-xs text-slate-600 pl-6">
                       {lang === "bn" ? "সাইজ: " : "Size: "}
                       <span className="font-medium text-gray-700">{item.selected_size.name}</span>
                     </p>
@@ -403,7 +403,7 @@ const OrderStatusPage: React.FC = () => {
 
                   {/* Add-ons */}
                   {item.selected_addons && item.selected_addons.length > 0 && (
-                    <p className="text-xs text-gray-500 pl-6">
+                    <p className="text-xs text-slate-600 pl-6">
                       + {item.selected_addons.map((a) => a.name).join(", ")}
                     </p>
                   )}
@@ -427,7 +427,7 @@ const OrderStatusPage: React.FC = () => {
               <div className="flex items-center gap-1">
                 <span>{lang === "bn" ? "ভ্যাট (NBR VAT)" : "VAT (5%)"}</span>
                 {restaurant.vat_bin_no && (
-                  <span className="text-[10px] text-gray-400">BIN: {restaurant.vat_bin_no}</span>
+                  <span className="text-[10px] text-slate-600">BIN: {restaurant.vat_bin_no}</span>
                 )}
               </div>
               <span className="font-semibold text-gray-900">{formatCurrency(order.tax)}</span>
@@ -458,21 +458,21 @@ const OrderStatusPage: React.FC = () => {
             <div className="bg-white/80 rounded-xl p-3 text-xs space-y-1.5 border border-emerald-100">
               {order.invoice_number && (
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500 font-medium">{lang === "bn" ? "ইনভয়েস নং:" : "Invoice Number:"}</span>
+                  <span className="text-slate-600 font-medium">{lang === "bn" ? "ইনভয়েস নং:" : "Invoice Number:"}</span>
                   <span className="font-mono font-bold text-emerald-800">{order.invoice_number}</span>
                 </div>
               )}
               {order.payment_transaction_id && (
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500 font-medium">{lang === "bn" ? "ট্রানজেকশন আইডি:" : "TrxID:"}</span>
+                  <span className="text-slate-600 font-medium">{lang === "bn" ? "ট্রানজেকশন আইডি:" : "TrxID:"}</span>
                   <span className="font-mono font-bold text-gray-800 bg-gray-100 px-1.5 py-0.2 rounded">
                     {order.payment_transaction_id}
                   </span>
                 </div>
               )}
               <div className="flex justify-between items-center">
-                <span className="text-gray-500 font-medium">{lang === "bn" ? "পরিশোধিত অর্থ:" : "Amount Paid:"}</span>
-                <span className="font-black text-emerald-900">{formatCurrency(order.total)}</span>
+                <span className="text-slate-600 font-medium">{lang === "bn" ? "পরিশোধিত অর্থ:" : "Amount Paid:"}</span>
+                <span className="font-black text-emerald-900 tabular-nums">{formatCurrency(order.total)}</span>
               </div>
             </div>
 
@@ -498,7 +498,7 @@ const OrderStatusPage: React.FC = () => {
                   ? "আপনার বিলটি খাবার পরিবেশন সম্পন্ন হওয়ার পর পরিশোধের জন্য উন্মুক্ত হবে।"
                   : "Your bill will be ready to pay once your food is served."}
               </p>
-              <div className="pt-2 text-[11px] text-gray-400">
+              <div className="pt-2 text-[11px] text-slate-600">
                 <span>{lang === "bn" ? "পরিশোধযোগ্য মোট: " : "Payable Total: "}</span>
                 <span className="font-bold text-gray-700">{formatCurrency(order.total)}</span>
               </div>
@@ -514,7 +514,7 @@ const OrderStatusPage: React.FC = () => {
                     <h3 className="font-bold text-gray-900 text-sm">
                       {lang === "bn" ? "বিল পরিশোধ করুন" : "Settle Your Bill"}
                     </h3>
-                    <p className="text-[11px] text-gray-500">
+                    <p className="text-[11px] text-slate-600">
                       {order.status === "served"
                         ? lang === "bn"
                           ? "খাবার পরিবেশন সম্পন্ন হয়েছে। আপনার পছন্দের উপায়ে বিল পরিশোধ করুন।"
@@ -531,7 +531,7 @@ const OrderStatusPage: React.FC = () => {
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] text-gray-400 uppercase font-bold block">Payable</span>
+                  <span className="text-[10px] text-slate-600 uppercase font-bold block">Payable</span>
                   <span className="text-base font-black text-accent">{formatCurrency(order.total)}</span>
                 </div>
               </div>
@@ -590,7 +590,7 @@ const OrderStatusPage: React.FC = () => {
                         <h4 className="font-bold text-xs text-gray-900 group-hover:text-emerald-900 transition-colors">
                           {lang === "bn" ? "ক্যাশ পেমেন্ট" : "Pay with Cash"}
                         </h4>
-                        <p className="text-[11px] text-gray-500 mt-0.5 leading-snug">
+                        <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
                           {lang === "bn"
                             ? "কাউন্টারে বা ওয়েটারকে সরাসরি নগদ টাকা প্রদান করুন"
                             : "Pay cash at the restaurant counter or to your waiter"}
@@ -681,7 +681,7 @@ const OrderStatusPage: React.FC = () => {
         )}
 
         {/* Customer & Timestamp Info */}
-        <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 text-xs text-gray-500 space-y-1.5">
+        <div className="bg-white rounded-2xl p-5 shadow-sm border border-gray-200 text-xs text-slate-600 space-y-1.5">
           <p>
             <span className="font-semibold text-gray-700">{lang === "bn" ? "গ্রাহকের নাম: " : "Customer: "}</span>
             {order.customer_name} ({order.customer_phone})

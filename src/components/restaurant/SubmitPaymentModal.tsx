@@ -136,7 +136,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
 
               {/* Step 1: Select Plan */}
               <div>
-                <label className="block text-xs font-semibold text-text-secondary uppercase mb-2">
+                <label className="block text-xs font-semibold text-slate-700 uppercase mb-2">
                   1. Choose Subscription Plan
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -212,7 +212,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
 
               {/* Step 2: Payment Details */}
               <div className="space-y-3">
-                <label className="block text-xs font-semibold text-text-secondary uppercase">
+                <label className="block text-xs font-semibold text-slate-700 uppercase">
                   2. Enter Payment Verification Details
                 </label>
 

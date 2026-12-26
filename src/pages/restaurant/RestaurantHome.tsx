@@ -352,7 +352,7 @@ const RestaurantHome: React.FC = () => {
             }`}
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                 {card.title}
               </span>
               <div
@@ -362,10 +362,10 @@ const RestaurantHome: React.FC = () => {
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-2xl font-black text-slate-900 tracking-tight">
+              <p className="text-2xl font-black text-slate-900 tracking-tight tabular-nums">
                 {card.value}
               </p>
-              <p className="text-xs text-slate-400 flex items-center">
+              <p className="text-xs text-slate-600 flex items-center">
                 <span>{card.subtitle}</span>
               </p>
             </div>
@@ -383,7 +383,7 @@ const RestaurantHome: React.FC = () => {
                 <TrendingUp className="w-4 h-4 text-orange-600" />
                 <span>Sales Revenue Trend (Past 7 Days)</span>
               </h2>
-              <p className="text-xs text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 Completed orders gross revenue in BDT (৳)
               </p>
             </div>
@@ -409,23 +409,25 @@ const RestaurantHome: React.FC = () => {
                   dataKey="date"
                   tickLine={false}
                   axisLine={{ stroke: "#E2E8F0" }}
-                  tick={{ fontSize: 11, fill: "#64748B" }}
+                  tick={{ fontSize: 11, fill: "#475569" }}
                 />
                 <YAxis
                   tickLine={false}
                   axisLine={{ stroke: "#E2E8F0" }}
-                  tick={{ fontSize: 11, fill: "#64748B" }}
+                  tick={{ fontSize: 11, fill: "#475569" }}
                   tickFormatter={(val) => `৳${val}`}
                 />
                 <Tooltip
                   formatter={(val: unknown) => [formatCurrency(Number(val) || 0), "Sales"]}
                   contentStyle={{
                     backgroundColor: "#0F172A",
-                    color: "#FFFFFF",
+                    color: "#f8fafc",
                     borderRadius: "12px",
                     border: "none",
                     fontSize: "12px",
                   }}
+                  labelStyle={{ color: "#f8fafc", fontWeight: 600 }}
+                  itemStyle={{ color: "#e2e8f0" }}
                 />
                 <Area
                   type="monotone"
@@ -446,7 +448,7 @@ const RestaurantHome: React.FC = () => {
             <h2 className="text-base font-bold text-slate-900">
               Payment Method Split
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Distribution across Cash, bKash & Card
             </p>
           </div>
@@ -472,11 +474,13 @@ const RestaurantHome: React.FC = () => {
                   formatter={(val: unknown) => [`${val} orders`, "Count"]}
                   contentStyle={{
                     backgroundColor: "#0F172A",
-                    color: "#FFFFFF",
+                    color: "#f8fafc",
                     borderRadius: "8px",
                     border: "none",
                     fontSize: "11px",
                   }}
+                  labelStyle={{ color: "#f8fafc", fontWeight: 600 }}
+                  itemStyle={{ color: "#e2e8f0" }}
                 />
                 <Legend
                   verticalAlign="bottom"
@@ -501,7 +505,7 @@ const RestaurantHome: React.FC = () => {
             <h2 className="text-base font-bold text-slate-900">
               Recent Order Tickets
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Latest incoming and processed tickets
             </p>
           </div>
@@ -516,7 +520,7 @@ const RestaurantHome: React.FC = () => {
         </div>
 
         {data.recentOrders.length === 0 ? (
-          <div className="text-center py-12 text-slate-400 text-sm">
+          <div className="text-center py-12 text-slate-600 text-sm">
             <AlertCircle className="w-8 h-8 mx-auto mb-2 text-slate-300" />
             <p>No recent orders found. QR orders will appear here automatically.</p>
           </div>
@@ -558,16 +562,16 @@ const RestaurantHome: React.FC = () => {
                         ? `Table ${order.table_number || "QR"}`
                         : "Counter / Takeaway"}
                     </span>
-                    <span className="font-bold text-slate-900">
+                    <span className="font-bold text-slate-900 tabular-nums">
                       {formatCurrency(order.total)}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-400 pt-2 border-t border-slate-200/60">
+                  <div className="flex items-center justify-between text-[11px] text-slate-600 pt-2 border-t border-slate-200/60">
                     <span className="capitalize">
                       {order.payment_method || "Unsettled"}
                     </span>
-                    <span>
+                    <span className="tabular-nums">
                       {new Date(order.created_at).toLocaleTimeString([], {
                         hour: "2-digit",
                         minute: "2-digit",

@@ -262,7 +262,7 @@ const RestaurantSettings: React.FC = () => {
                   className="w-full h-full object-contain p-2"
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center text-slate-400 p-2 text-center">
+                <div className="flex flex-col items-center justify-center text-slate-600 p-2 text-center">
                   <Camera className="w-8 h-8 mb-1 text-slate-300" />
                   <span className="text-[11px] font-semibold">No Logo</span>
                 </div>
@@ -280,7 +280,7 @@ const RestaurantSettings: React.FC = () => {
           <div className="flex-1 space-y-3 text-center sm:text-left">
             <div>
               <h4 className="font-bold text-gray-900 text-sm">Official Logo</h4>
-              <p className="text-xs text-gray-500 mt-0.5">
+              <p className="text-xs text-slate-600 mt-0.5">
                 PNG, JPG, or WEBP up to 2 MB. Appears on Customer Menus, Thermal Bills, and POS Dashboard.
               </p>
             </div>

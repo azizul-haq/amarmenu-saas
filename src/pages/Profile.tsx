@@ -203,16 +203,16 @@ export const ProfilePage: React.FC = () => {
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-1 text-xs text-slate-500">
                 <span className="flex items-center gap-1.5">
-                  <Store className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <Store className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                   <span className="truncate">{restaurant?.name || "AmarMenu Restaurant"}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                  <Mail className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                   <span className="truncate">{user?.email || profile?.email || "No email"}</span>
                 </span>
                 {profile?.phone && (
                   <span className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                    <Phone className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                     <span>{profile.phone}</span>
                   </span>
                 )}
@@ -382,7 +382,7 @@ export const ProfilePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-600 focus:outline-none"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -439,15 +439,15 @@ export const ProfilePage: React.FC = () => {
             {/* Work History List */}
             <div className="flex-1 overflow-y-auto max-h-[620px] pr-1 space-y-2.5">
               {logsLoading ? (
-                <div className="py-16 flex flex-col items-center justify-center text-slate-400 text-xs">
+                <div className="py-16 flex flex-col items-center justify-center text-slate-600 text-xs">
                   <div className="w-5 h-5 border-2 border-slate-400 border-t-transparent rounded-full animate-spin mb-2" />
                   <span>Loading work history...</span>
                 </div>
               ) : activityLogs.length === 0 ? (
-                <div className="py-16 text-center text-slate-400 p-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <div className="py-16 text-center text-slate-600 p-6 bg-slate-50 rounded-xl border border-dashed border-slate-200">
                   <Clock className="w-6 h-6 mx-auto mb-2 text-slate-300" />
                   <p className="text-xs font-medium text-slate-600">No work actions recorded yet today</p>
-                  <p className="text-[11px] text-slate-400 mt-1">
+                  <p className="text-[11px] text-slate-600 mt-1">
                     When you take, prepare, serve orders, or manage shifts, your verified activity log will appear here.
                   </p>
                 </div>
@@ -465,7 +465,7 @@ export const ProfilePage: React.FC = () => {
                         </span>
                       </div>
                       <p className="text-[11px] text-slate-500 flex items-center gap-1.5">
-                        <Clock className="w-3 h-3 text-slate-400 flex-shrink-0" />
+                        <Clock className="w-3 h-3 text-slate-600 flex-shrink-0" />
                         <span>{formatDateTime(log.created_at)}</span>
                         {log.metadata?.table_number && (
                           <span className="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded text-[10px] font-medium border border-slate-200">

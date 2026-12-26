@@ -393,7 +393,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                     <span className="text-2xl font-black text-gray-900">
                       {formatCurrency(plan.priceMonthly)}
                     </span>
-                    <span className="text-xs text-gray-500">/mo</span>
+                    <span className="text-xs text-slate-600">/mo</span>
                     <div className="text-[11px] text-emerald-600 font-semibold">
                       Annual: {formatCurrency(plan.priceYearly)}/yr (20% off)
                     </div>
@@ -423,7 +423,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.kds ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.kds ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.kds ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.kds ? "text-gray-900" : "text-slate-600 line-through"}>
                         Real-time Kitchen KDS
                       </span>
                     </li>
@@ -431,7 +431,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.delivery_role ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.delivery_role ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.delivery_role ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.delivery_role ? "text-gray-900" : "text-slate-600 line-through"}>
                         Delivery Role Dispatch
                       </span>
                     </li>
@@ -439,7 +439,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.vat_reports ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.vat_reports ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.vat_reports ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.vat_reports ? "text-gray-900" : "text-slate-600 line-through"}>
                         NBR Mushak-6.3 VAT
                       </span>
                     </li>
@@ -447,7 +447,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.cash_shifts ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.cash_shifts ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.cash_shifts ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.cash_shifts ? "text-gray-900" : "text-slate-600 line-through"}>
                         Cashier Shifts & Z-Report
                       </span>
                     </li>
@@ -455,7 +455,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.pin_void ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.pin_void ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.pin_void ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.pin_void ? "text-gray-900" : "text-slate-600 line-through"}>
                         Manager PIN Void
                       </span>
                     </li>
@@ -463,7 +463,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.audit_logs ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.audit_logs ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.audit_logs ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.audit_logs ? "text-gray-900" : "text-slate-600 line-through"}>
                         Tamper-Proof Audit Trail
                       </span>
                     </li>
@@ -471,7 +471,7 @@ export const UpgradePlanModal: React.FC<UpgradePlanModalProps> = ({
                       <span className={plan.features.csv_export ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.csv_export ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.csv_export ? "text-gray-900" : "text-gray-400 line-through"}>
+                      <span className={plan.features.csv_export ? "text-gray-900" : "text-slate-600 line-through"}>
                         CSV Data Exports
                       </span>
                     </li>

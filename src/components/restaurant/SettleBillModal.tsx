@@ -97,7 +97,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
             <div>
               <h3 className="font-bold text-base leading-tight">Settle Bill & Payment</h3>
               <p className="text-xs text-gray-400">
-                Order #{order.order_number}{" "}
+                Order <span className="font-mono">#{order.order_number}</span>{" "}
                 {order.table_number ? `• Table ${order.table_number}` : ""}
               </p>
             </div>
@@ -120,7 +120,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
           )}
 
           {/* Bill Summary Card */}
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2 text-sm">
+          <div className="bg-gray-50 border border-gray-200 rounded-xl p-3.5 space-y-2 text-sm tabular-nums">
             <div className="flex justify-between text-gray-600">
               <span>Order Subtotal:</span>
               <span>{formatCurrency(order.subtotal)}</span>
@@ -206,7 +206,7 @@ export const SettleBillModal: React.FC<SettleBillModalProps> = ({
               placeholder={canApplyDiscount ? "0.00" : "Discount requires manager/owner role"}
               className={`w-full px-3 py-2 border rounded-lg text-sm ${
                 !canApplyDiscount
-                  ? "bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed"
+                  ? "bg-gray-100 text-slate-600 border-gray-200 cursor-not-allowed"
                   : "border-gray-300 focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500"
               }`}
             />

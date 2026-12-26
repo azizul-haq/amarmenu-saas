@@ -284,7 +284,7 @@ export const Reports: React.FC = () => {
               <Calendar className="w-4 h-4 text-primary" /> Select Custom Period:
             </span>
             <div className="flex items-center gap-2">
-              <label htmlFor="custom-start-date" className="text-text-secondary">From:</label>
+              <label htmlFor="custom-start-date" className="text-slate-700">From:</label>
               <input
                 id="custom-start-date"
                 type="date"
@@ -294,7 +294,7 @@ export const Reports: React.FC = () => {
               />
             </div>
             <div className="flex items-center gap-2">
-              <label htmlFor="custom-end-date" className="text-text-secondary">To:</label>
+              <label htmlFor="custom-end-date" className="text-slate-700">To:</label>
               <input
                 id="custom-end-date"
                 type="date"
@@ -353,10 +353,10 @@ export const Reports: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">Gross Sales</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">Gross Sales</span>
                 <DollarSign className="w-4 h-4 text-success" />
               </div>
-              <div className="text-xl font-bold text-text">
+              <div className="text-xl font-bold text-text tracking-tight tabular-nums">
                 {formatCurrency(summary?.gross_sales || 0)}
               </div>
               <p className="text-xs text-text-secondary mt-1">
@@ -366,10 +366,10 @@ export const Reports: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">Net Sales</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">Net Sales</span>
                 <TrendingUp className="w-4 h-4 text-primary" />
               </div>
-              <div className="text-xl font-bold text-text">
+              <div className="text-xl font-bold text-text tracking-tight tabular-nums">
                 {formatCurrency(summary?.net_sales || 0)}
               </div>
               <p className="text-xs text-text-secondary mt-1">Excl. VAT & discounts</p>
@@ -377,10 +377,10 @@ export const Reports: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">NBR VAT</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">NBR VAT</span>
                 <Percent className="w-4 h-4 text-warning" />
               </div>
-              <div className="text-xl font-bold text-warning">
+              <div className="text-xl font-bold text-warning tracking-tight tabular-nums">
                 {formatCurrency(summary?.vat_collected || 0)}
               </div>
               <p className="text-xs text-text-secondary mt-1">Govt. Mushak collected</p>
@@ -388,10 +388,10 @@ export const Reports: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">Discounts</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">Discounts</span>
                 <Percent className="w-4 h-4 text-accent" />
               </div>
-              <div className="text-xl font-bold text-accent">
+              <div className="text-xl font-bold text-accent tracking-tight tabular-nums">
                 {formatCurrency(summary?.discount_total || 0)}
               </div>
               <p className="text-xs text-text-secondary mt-1">Total discounts granted</p>
@@ -399,10 +399,10 @@ export const Reports: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">Avg Ticket</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">Avg Ticket</span>
                 <ShoppingBag className="w-4 h-4 text-primary" />
               </div>
-              <div className="text-xl font-bold text-text">
+              <div className="text-xl font-bold text-text tracking-tight tabular-nums">
                 {formatCurrency(summary?.avg_order_value || 0)}
               </div>
               <p className="text-xs text-text-secondary mt-1">Average per bill</p>
@@ -410,10 +410,10 @@ export const Reports: React.FC = () => {
 
             <Card className="p-4">
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-text-secondary uppercase">Voided</span>
+                <span className="text-xs font-medium text-slate-700 uppercase">Voided</span>
                 <RotateCcw className="w-4 h-4 text-error" />
               </div>
-              <div className="text-xl font-bold text-error">
+              <div className="text-xl font-bold text-error tracking-tight tabular-nums">
                 {summary?.voided_orders || 0}
               </div>
               <p className="text-xs text-text-secondary mt-1">Manager cancelled</p>
@@ -434,8 +434,8 @@ export const Reports: React.FC = () => {
                 <ResponsiveContainer width="100%" height={280}>
                   <LineChart data={analytics.daily_sales}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="label" stroke="#6b7280" tick={{ fontSize: 12 }} />
-                    <YAxis stroke="#6b7280" tick={{ fontSize: 12 }} />
+                    <XAxis dataKey="label" stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
+                    <YAxis stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
                     <Tooltip
                       formatter={(value: number) => [formatCurrency(value), "Gross Sales"]}
                       contentStyle={{
@@ -577,8 +577,8 @@ export const Reports: React.FC = () => {
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={analytics.daily_sales}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                    <XAxis dataKey="label" stroke="#6b7280" tick={{ fontSize: 12 }} />
-                    <YAxis stroke="#6b7280" tick={{ fontSize: 12 }} />
+                    <XAxis dataKey="label" stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
+                    <YAxis stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
                     <Tooltip
                       formatter={(val: number) => [val, "Orders"]}
                       contentStyle={{
@@ -665,37 +665,37 @@ export const Reports: React.FC = () => {
           {/* Mushak Period Summary Banner */}
           <div className="grid grid-cols-2 md:grid-cols-6 gap-3">
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">মোট চালান (Invoices)</div>
+              <div className="text-xs text-slate-700 uppercase">মোট চালান (Invoices)</div>
               <div className="text-lg font-bold text-text mt-1">
                 {mushakReport?.summary.total_invoices || 0}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">মোট বিক্রয় (Subtotal)</div>
+              <div className="text-xs text-slate-700 uppercase">মোট বিক্রয় (Subtotal)</div>
               <div className="text-lg font-bold text-text mt-1">
                 {formatCurrency(mushakReport?.summary.total_subtotal || 0)}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">মোট হ্রাস (Discount)</div>
+              <div className="text-xs text-slate-700 uppercase">মোট হ্রাস (Discount)</div>
               <div className="text-lg font-bold text-accent mt-1">
                 {formatCurrency(mushakReport?.summary.total_discount || 0)}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">করযোগ্য মূল্য (Taxable)</div>
+              <div className="text-xs text-slate-700 uppercase">করযোগ্য মূল্য (Taxable)</div>
               <div className="text-lg font-bold text-text mt-1">
                 {formatCurrency(mushakReport?.summary.total_taxable || 0)}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">মোট মূসক (VAT)</div>
+              <div className="text-xs text-slate-700 uppercase">মোট মূসক (VAT)</div>
               <div className="text-lg font-bold text-warning mt-1">
                 {formatCurrency(mushakReport?.summary.total_vat || 0)}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border text-center">
-              <div className="text-xs text-text-secondary uppercase">সর্বমোট প্রদেয় (Gross)</div>
+              <div className="text-xs text-slate-700 uppercase">সর্বমোট প্রদেয় (Gross)</div>
               <div className="text-lg font-bold text-success mt-1">
                 {formatCurrency(mushakReport?.summary.total_gross || 0)}
               </div>
@@ -706,7 +706,7 @@ export const Reports: React.FC = () => {
           <Card className="overflow-hidden border border-border">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-bg-subtle text-text-secondary border-b border-border uppercase font-semibold">
+                <thead className="bg-bg-subtle text-slate-700 border-b border-border uppercase font-semibold">
                   <tr>
                     <th className="py-3 px-3">ক্রমিক / চালান নং</th>
                     <th className="py-3 px-3">তারিখ ও সময়</th>

@@ -550,9 +550,9 @@ const RestaurantDashboard: React.FC = () => {
           <div className="flex items-center space-x-3 sm:space-x-4 whitespace-nowrap flex-shrink-0">
             {currentTime && (
               <div className="hidden md:flex items-center space-x-1.5 text-xs text-slate-500 whitespace-nowrap select-none">
-                <Clock className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-slate-600 flex-shrink-0" />
                 <span className="font-medium text-slate-600">{currentTime}</span>
-                <span className="text-slate-400 text-[11px]">BST</span>
+                <span className="text-slate-600 text-[11px]">BST</span>
               </div>
             )}
 
@@ -566,7 +566,7 @@ const RestaurantDashboard: React.FC = () => {
                 title="View Customer Menu"
               >
                 <span>View Menu</span>
-                <ExternalLink className="w-3 h-3 text-slate-400" />
+                <ExternalLink className="w-3 h-3 text-slate-600" />
               </a>
             )}
           </div>

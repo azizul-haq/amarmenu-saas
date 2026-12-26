@@ -588,7 +588,7 @@ const ApprovalSuccessModal: React.FC<ApprovalSuccessModalProps> = ({
 
         {/* Restaurant Summary Details */}
         <div className="bg-bg-subtle rounded-xl p-4 border border-border/50 space-y-2.5 text-sm">
-          <h4 className="font-semibold text-text text-xs uppercase tracking-wider text-text-secondary">
+          <h4 className="font-semibold text-text text-xs uppercase tracking-wider text-slate-700">
             Onboarding Summary
           </h4>
           <div className="grid grid-cols-2 gap-3 text-xs">

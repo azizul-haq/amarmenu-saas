@@ -130,25 +130,25 @@ export const ShiftsPage: React.FC = () => {
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-1">
                 <div>
-                  <span className="text-xs text-gray-500 block">Opened By</span>
+                  <span className="text-xs text-slate-600 block">Opened By</span>
                   <span className="font-semibold text-sm text-gray-800">
                     {activeShift.opened_by_name || "Cashier"}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-500 block">Opening Time</span>
+                  <span className="text-xs text-slate-600 block">Opening Time</span>
                   <span className="font-semibold text-sm text-gray-800">
                     {formatDateTime(activeShift.opening_time || "")}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-500 block">Opening Float</span>
+                  <span className="text-xs text-slate-600 block">Opening Float</span>
                   <span className="font-mono font-bold text-sm text-gray-900">
                     {formatCurrency(activeShift.opening_float || 0)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-xs text-gray-500 block">Expected Cash So Far</span>
+                  <span className="text-xs text-slate-600 block">Expected Cash So Far</span>
                   <span className="font-mono font-black text-base text-emerald-700">
                     {formatCurrency(activeShift.live_expected_cash || 0)}
                   </span>
@@ -182,11 +182,11 @@ export const ShiftsPage: React.FC = () => {
         </Card>
       ) : (
         <Card className="p-6 border-dashed border-2 border-gray-300 bg-gray-50/50 text-center py-10">
-          <DoorOpen className="w-12 h-12 text-gray-400 mx-auto mb-3 opacity-60" />
+          <DoorOpen className="w-12 h-12 text-slate-600 mx-auto mb-3 opacity-60" />
           <h3 className="text-lg font-bold text-gray-900 mb-1">
             No Active Cash Shift
           </h3>
-          <p className="text-xs text-gray-500 max-w-md mx-auto mb-5">
+          <p className="text-xs text-slate-600 max-w-md mx-auto mb-5">
             Open a cash drawer shift by entering an opening float (petty cash) to
             start tracking cash collections and daily reconciliation.
           </p>
@@ -208,7 +208,7 @@ export const ShiftsPage: React.FC = () => {
         </h3>
 
         {history.length === 0 ? (
-          <Card className="p-8 text-center text-xs text-gray-500">
+          <Card className="p-8 text-center text-xs text-slate-600">
             No past shift records found. Closed shifts will appear here with
             discrepancy and sales reports.
           </Card>
@@ -240,7 +240,7 @@ export const ShiftsPage: React.FC = () => {
                           {formatDateTime(s.opening_time)}
                         </div>
                         {s.closing_time && (
-                          <div className="text-[11px] text-gray-500">
+                          <div className="text-[11px] text-slate-600">
                             to {formatDateTime(s.closing_time)}
                           </div>
                         )}

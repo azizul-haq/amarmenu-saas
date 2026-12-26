@@ -198,7 +198,7 @@ export const SubscriptionPage: React.FC = () => {
         <Card className="md:col-span-2 p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-border pb-4">
             <div>
-              <span className="text-xs uppercase font-semibold text-text-secondary">Current Plan</span>
+              <span className="text-xs uppercase font-semibold text-slate-700">Current Plan</span>
               <h3 className="text-2xl font-extrabold text-text capitalize mt-0.5">
                 {subscription?.plan_code || "Growth"} Tier
               </h3>
@@ -208,14 +208,14 @@ export const SubscriptionPage: React.FC = () => {
 
           <div className="grid sm:grid-cols-3 gap-4 text-sm">
             <div className="p-3 bg-bg-subtle rounded-lg border border-border">
-              <span className="text-xs text-text-secondary uppercase">Billing Cycle</span>
+              <span className="text-xs text-slate-700 uppercase">Billing Cycle</span>
               <div className="font-bold text-text capitalize mt-1">
                 {subscription?.billing_cycle || "Monthly"}
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border">
-              <span className="text-xs text-text-secondary uppercase">Plan Price</span>
-              <div className="font-bold text-primary mt-1">
+              <span className="text-xs text-slate-700 uppercase">Plan Price</span>
+              <div className="font-bold text-primary mt-1 tabular-nums">
                 {formatCurrency(subscription?.amount || 2999)}
                 <span className="text-xs text-text-secondary font-normal">
                   /{subscription?.billing_cycle === "yearly" ? "yr" : "mo"}
@@ -223,8 +223,8 @@ export const SubscriptionPage: React.FC = () => {
               </div>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border">
-              <span className="text-xs text-text-secondary uppercase">Next Renewal Date</span>
-              <div className="font-bold text-text mt-1">
+              <span className="text-xs text-slate-700 uppercase">Next Renewal Date</span>
+              <div className="font-bold text-text mt-1 tabular-nums">
                 {targetDate ? targetDate.toLocaleDateString() : "N/A"}
               </div>
             </div>
@@ -232,7 +232,7 @@ export const SubscriptionPage: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 gap-3 text-xs">
             <div className="p-3 bg-bg-subtle rounded-lg border border-border">
-              <span className="text-[10px] uppercase font-bold text-text-secondary block">
+              <span className="text-[10px] uppercase font-bold text-slate-700 block">
                 Table Quota Limit
               </span>
               <span className="font-extrabold text-sm text-text">
@@ -240,7 +240,7 @@ export const SubscriptionPage: React.FC = () => {
               </span>
             </div>
             <div className="p-3 bg-bg-subtle rounded-lg border border-border">
-              <span className="text-[10px] uppercase font-bold text-text-secondary block">
+              <span className="text-[10px] uppercase font-bold text-slate-700 block">
                 Staff Accounts Quota
               </span>
               <span className="font-extrabold text-sm text-text">
@@ -250,14 +250,14 @@ export const SubscriptionPage: React.FC = () => {
           </div>
 
           <div className="pt-2">
-            <h4 className="font-semibold text-xs text-text-secondary uppercase mb-2">
+            <h4 className="font-semibold text-xs text-slate-700 uppercase mb-2">
               Active Plan Features & Entitlements:
             </h4>
             <div className="grid sm:grid-cols-2 gap-2 text-xs text-text">
               <span className="flex items-center gap-1.5">
                 <CheckCircle2 className="w-4 h-4 text-success shrink-0" /> Custom Restaurant Logo & Branding
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.kds ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.kds ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.kds ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -265,7 +265,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.kds ? "font-medium" : "line-through"}>Real-time Kitchen KDS</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.delivery_role ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.delivery_role ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.delivery_role ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -273,7 +273,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.delivery_role ? "font-medium" : "line-through"}>Delivery Role Dispatch</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.vat_reports ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.vat_reports ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.vat_reports ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -281,7 +281,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.vat_reports ? "font-medium" : "line-through"}>NBR Mushak-6.3 VAT Reports</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.cash_shifts ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.cash_shifts ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.cash_shifts ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -289,7 +289,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.cash_shifts ? "font-medium" : "line-through"}>Cashier Shifts & Z-Reports</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.activity_history ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.activity_history ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.activity_history ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -297,7 +297,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.activity_history ? "font-medium" : "line-through"}>Order Activity History</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.pin_void ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.pin_void ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.pin_void ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -305,7 +305,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.pin_void ? "font-medium" : "line-through"}>Manager PIN Void Protection</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.audit_logs ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.audit_logs ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.audit_logs ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -313,7 +313,7 @@ export const SubscriptionPage: React.FC = () => {
                 )}
                 <span className={planLimits.features.audit_logs ? "font-medium" : "line-through"}>Immutable Audit Trail</span>
               </span>
-              <span className={`flex items-center gap-1.5 ${planLimits.features.csv_export ? "text-text" : "text-gray-400"}`}>
+              <span className={`flex items-center gap-1.5 ${planLimits.features.csv_export ? "text-text" : "text-slate-600"}`}>
                 {planLimits.features.csv_export ? (
                   <CheckCircle2 className="w-4 h-4 text-success shrink-0" />
                 ) : (
@@ -336,11 +336,11 @@ export const SubscriptionPage: React.FC = () => {
           </p>
           <div className="space-y-2 text-xs font-mono">
             <div className="p-2.5 bg-white rounded border border-border">
-              <div className="text-[10px] text-text-secondary uppercase font-sans">bKash Merchant</div>
+              <div className="text-[10px] text-slate-700 uppercase font-sans">bKash Merchant</div>
               <div className="font-bold text-text text-sm">01700-000000</div>
             </div>
             <div className="p-2.5 bg-white rounded border border-border">
-              <div className="text-[10px] text-text-secondary uppercase font-sans">Nagad Merchant</div>
+              <div className="text-[10px] text-slate-700 uppercase font-sans">Nagad Merchant</div>
               <div className="font-bold text-text text-sm">01800-000000</div>
             </div>
           </div>
@@ -425,7 +425,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.kds ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.kds ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.kds ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.kds ? "text-text" : "line-through text-slate-600"}>
                         Real-time Kitchen KDS
                       </span>
                     </li>
@@ -433,7 +433,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.delivery_role ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.delivery_role ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.delivery_role ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.delivery_role ? "text-text" : "line-through text-slate-600"}>
                         Delivery Role Dispatch
                       </span>
                     </li>
@@ -441,7 +441,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.vat_reports ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.vat_reports ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.vat_reports ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.vat_reports ? "text-text" : "line-through text-slate-600"}>
                         NBR Mushak-6.3 VAT
                       </span>
                     </li>
@@ -449,7 +449,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.cash_shifts ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.cash_shifts ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.cash_shifts ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.cash_shifts ? "text-text" : "line-through text-slate-600"}>
                         Cashier Shifts & Z-Report
                       </span>
                     </li>
@@ -457,7 +457,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.pin_void ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.pin_void ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.pin_void ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.pin_void ? "text-text" : "line-through text-slate-600"}>
                         Manager PIN Void
                       </span>
                     </li>
@@ -465,7 +465,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.audit_logs ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.audit_logs ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.audit_logs ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.audit_logs ? "text-text" : "line-through text-slate-600"}>
                         Tamper-Proof Audit Trail
                       </span>
                     </li>
@@ -473,7 +473,7 @@ export const SubscriptionPage: React.FC = () => {
                       <span className={plan.features.csv_export ? "text-success font-bold" : "text-gray-300"}>
                         {plan.features.csv_export ? "✓" : "✕"}
                       </span>
-                      <span className={plan.features.csv_export ? "text-text" : "line-through text-gray-400"}>
+                      <span className={plan.features.csv_export ? "text-text" : "line-through text-slate-600"}>
                         CSV Data Exports
                       </span>
                     </li>
@@ -515,7 +515,7 @@ export const SubscriptionPage: React.FC = () => {
 
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-bg-subtle text-text-secondary border-b border-border uppercase font-semibold">
+            <thead className="bg-bg-subtle text-slate-700 border-b border-border uppercase font-semibold">
               <tr>
                 <th className="py-3 px-4">Invoice #</th>
                 <th className="py-3 px-4">Plan / Cycle</th>

@@ -304,7 +304,7 @@ const KitchenKDS: React.FC = () => {
           </div>
 
           {queueOrders.length === 0 ? (
-            <div className="text-center py-16 text-gray-400 text-xs font-semibold">
+            <div className="text-center py-16 text-slate-600 text-xs font-semibold">
               <Package className="w-8 h-8 mx-auto mb-2 opacity-40" />
               No pending tickets to cook
             </div>
@@ -330,7 +330,7 @@ const KitchenKDS: React.FC = () => {
                     <div className="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-gray-100">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-black text-base text-gray-900">
+                          <span className="font-mono font-black text-base text-gray-900">
                             #{order.order_number}
                           </span>
                           {order.kot_print_count && order.kot_print_count > 0 ? (
@@ -372,12 +372,12 @@ const KitchenKDS: React.FC = () => {
                             </span>
                           </div>
                           {item.selected_size && (
-                            <p className="text-[11px] text-gray-500 pl-5">
+                            <p className="text-[11px] text-slate-600 pl-5">
                               Size: {item.selected_size.name}
                             </p>
                           )}
                           {item.selected_addons && item.selected_addons.length > 0 && (
-                            <p className="text-[11px] text-gray-500 pl-5">
+                            <p className="text-[11px] text-slate-600 pl-5">
                               + {item.selected_addons.map((a) => a.name).join(", ")}
                             </p>
                           )}
@@ -433,7 +433,7 @@ const KitchenKDS: React.FC = () => {
           </div>
 
           {preparingOrders.length === 0 ? (
-            <div className="text-center py-16 text-gray-400 text-xs font-semibold">
+            <div className="text-center py-16 text-slate-600 text-xs font-semibold">
               <UtensilsCrossed className="w-8 h-8 mx-auto mb-2 opacity-40" />
               Nothing on the stove right now
             </div>
@@ -456,7 +456,7 @@ const KitchenKDS: React.FC = () => {
                     <div className="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-gray-100">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-black text-base text-gray-900">
+                          <span className="font-mono font-black text-base text-gray-900">
                             #{order.order_number}
                           </span>
                         </div>
@@ -490,12 +490,12 @@ const KitchenKDS: React.FC = () => {
                             </span>
                           </div>
                           {item.selected_size && (
-                            <p className="text-[11px] text-gray-500 pl-5">
+                            <p className="text-[11px] text-slate-600 pl-5">
                               Size: {item.selected_size.name}
                             </p>
                           )}
                           {item.selected_addons && item.selected_addons.length > 0 && (
-                            <p className="text-[11px] text-gray-500 pl-5">
+                            <p className="text-[11px] text-slate-600 pl-5">
                               + {item.selected_addons.map((a) => a.name).join(", ")}
                             </p>
                           )}
@@ -551,7 +551,7 @@ const KitchenKDS: React.FC = () => {
           </div>
 
           {readyOrders.length === 0 ? (
-            <div className="text-center py-16 text-gray-400 text-xs font-semibold">
+            <div className="text-center py-16 text-slate-600 text-xs font-semibold">
               <CheckCircle className="w-8 h-8 mx-auto mb-2 opacity-40" />
               No orders waiting to be served
             </div>
@@ -564,7 +564,7 @@ const KitchenKDS: React.FC = () => {
                 >
                   <div className="flex items-start justify-between gap-2 mb-2 pb-2 border-b border-gray-100">
                     <div>
-                      <span className="font-black text-base text-gray-900">
+                      <span className="font-mono font-black text-base text-gray-900">
                         #{order.order_number}
                       </span>
                       <p className="text-xs font-bold text-green-700">

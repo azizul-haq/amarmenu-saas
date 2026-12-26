@@ -166,7 +166,7 @@ export const KOTReceipt: React.FC<KOTReceiptProps> = ({
           )}
 
           {/* Footer Summary */}
-          <div className="pt-2 text-center text-[10px] text-gray-500 space-y-0.5">
+          <div className="pt-2 text-center text-[10px] text-slate-600 space-y-0.5">
             <div className="flex justify-between font-bold text-gray-900 text-xs">
               <span>TOTAL ITEMS:</span>
               <span>{totalItemQuantity}</span>

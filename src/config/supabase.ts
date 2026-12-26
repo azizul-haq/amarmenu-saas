@@ -1,11 +1,9 @@
 import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config";
 
-// Cached tab storage key in memory for this module instance
 let cachedTabKey: string | null = null;
 
-// Ensure each browser tab has a unique session storage key so multi-tab / incognito sessions never overwrite each other,
-// while strictly persisting across F5 page reloads in the same tab.
+// Eunique session storage key so multi-tab 
 export const getTabStorageKey = (): string => {
   if (cachedTabKey) return cachedTabKey;
   if (typeof window === "undefined") return "amarmenu_auth_default";
@@ -37,7 +35,7 @@ export const getTabStorageKey = (): string => {
   }
 };
 
-// Initialize Supabase client strictly scoped to window.sessionStorage with per-tab storageKey
+// Initialize Supabase client 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
   auth: {
     storage: typeof window !== "undefined" ? window.sessionStorage : undefined,
@@ -433,4 +431,3 @@ export interface OnlinePaymentSession {
   created_at: string;
   updated_at: string;
 }
-

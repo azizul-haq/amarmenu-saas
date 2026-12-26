@@ -386,7 +386,7 @@ const TablesPage: React.FC = () => {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs text-text-secondary uppercase font-semibold">Total Tables</p>
+            <p className="text-xs text-slate-700 uppercase font-semibold">Total Tables</p>
             <p className="text-2xl font-bold text-text mt-1">
               {tables.length}
               {planLimits.maxTables !== null && (
@@ -403,7 +403,7 @@ const TablesPage: React.FC = () => {
 
         <Card className="p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs text-text-secondary uppercase font-semibold">Active for Ordering</p>
+            <p className="text-xs text-slate-700 uppercase font-semibold">Active for Ordering</p>
             <p className="text-2xl font-bold text-success mt-1">
               {tables.filter((t) => t.is_active).length}
             </p>
@@ -415,7 +415,7 @@ const TablesPage: React.FC = () => {
 
         <Card className="p-4 flex items-center justify-between">
           <div>
-            <p className="text-xs text-text-secondary uppercase font-semibold">Total Seating Capacity</p>
+            <p className="text-xs text-slate-700 uppercase font-semibold">Total Seating Capacity</p>
             <p className="text-2xl font-bold text-text mt-1">
               {tables.reduce((sum, t) => sum + (t.is_active ? t.capacity : 0), 0)} Seats
             </p>
@@ -719,7 +719,7 @@ const TablesPage: React.FC = () => {
                   <h3 className="text-2xl font-black text-gray-900 leading-tight">
                     {restaurant?.name || "Restaurant"}
                   </h3>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-xs text-slate-600 mt-0.5">
                     {restaurant?.restaurant_type || "Dine-in"}
                   </p>
                 </div>
@@ -747,13 +747,13 @@ const TablesPage: React.FC = () => {
                   <p className="text-base font-bold text-gray-800">
                     মেনু দেখতে এবং অর্ডার করতে স্ক্যান করুন
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-600">
                     Scan with your phone camera to view menu & order
                   </p>
                 </div>
 
                 {/* Payment Badge */}
-                <div className="pt-3 border-t border-gray-100 w-full flex items-center justify-center gap-3 text-xs text-gray-400">
+                <div className="pt-3 border-t border-gray-100 w-full flex items-center justify-center gap-3 text-xs text-slate-600">
                   <span>bKash</span>
                   <span>•</span>
                   <span>Nagad</span>
@@ -859,7 +859,7 @@ const TablesPage: React.FC = () => {
                 <h3 className="text-2xl font-black text-gray-900 leading-tight">
                   {restaurant?.name || "Restaurant"}
                 </h3>
-                <p className="text-xs text-gray-500 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   {restaurant?.restaurant_type || "Dine-in"}
                 </p>
               </div>
@@ -884,12 +884,12 @@ const TablesPage: React.FC = () => {
                 <p className="text-base font-bold text-gray-800">
                   মেনু দেখতে এবং অর্ডার করতে স্ক্যান করুন
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-xs text-slate-600">
                   Scan with your phone camera to view menu & order
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-gray-100 w-full flex items-center justify-center gap-3 text-xs text-gray-400">
+              <div className="pt-3 border-t border-gray-100 w-full flex items-center justify-center gap-3 text-xs text-slate-600">
                 <span>bKash</span>
                 <span>•</span>
                 <span>Nagad</span>

@@ -90,7 +90,7 @@ export const BillReceiptModal: React.FC<BillReceiptModalProps> = ({
               {vatBin ? (
                 <p className="font-bold">BIN / VAT Reg: {vatBin}</p>
               ) : (
-                <p className="text-gray-500">VAT Reg: Unregistered</p>
+                <p className="text-slate-600">VAT Reg: Unregistered</p>
               )}
               {tradeLicense && <p>Trade Lic: {tradeLicense}</p>}
               <p className="font-extrabold text-[11px] tracking-wider pt-0.5">
@@ -228,10 +228,10 @@ export const BillReceiptModal: React.FC<BillReceiptModalProps> = ({
           </div>
 
           {/* Receipt Footer */}
-          <div className="pt-2 text-center text-[10px] text-gray-500 space-y-1">
+          <div className="pt-2 text-center text-[10px] text-slate-600 space-y-1">
             <p className="font-medium">ধন্যবাদ, আবার আসবেন!</p>
             <p>Thank you for dining with us!</p>
-            <p className="pt-1 text-[9px] text-gray-400">
+            <p className="pt-1 text-[9px] text-slate-600">
               Powered by AmarMenu &bull; amarmenu.com
             </p>
           </div>

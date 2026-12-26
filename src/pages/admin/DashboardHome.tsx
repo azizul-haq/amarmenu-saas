@@ -217,7 +217,6 @@ const DashboardHome: React.FC = () => {
       icon: StoreIcon,
       color: "text-blue-600",
       bgColor: "bg-blue-50",
-      borderColor: "border-blue-200/80",
     },
     {
       title: "SaaS MRR",
@@ -226,7 +225,6 @@ const DashboardHome: React.FC = () => {
       icon: CreditCard,
       color: "text-emerald-600",
       bgColor: "bg-emerald-50",
-      borderColor: "border-emerald-200/80",
     },
     {
       title: "Pending Onboarding",
@@ -235,8 +233,6 @@ const DashboardHome: React.FC = () => {
       icon: FileText,
       color: stats.pendingRequests > 0 ? "text-amber-600" : "text-slate-600",
       bgColor: stats.pendingRequests > 0 ? "bg-amber-50" : "bg-slate-50",
-      borderColor: stats.pendingRequests > 0 ? "border-amber-300" : "border-slate-200",
-      pulse: stats.pendingRequests > 0,
     },
     {
       title: "Cross-Tenant GMV",
@@ -245,7 +241,6 @@ const DashboardHome: React.FC = () => {
       icon: DollarSign,
       color: "text-indigo-600",
       bgColor: "bg-indigo-50",
-      borderColor: "border-indigo-200/80",
     },
   ];
 
@@ -266,12 +261,12 @@ const DashboardHome: React.FC = () => {
         <div className="flex items-center space-x-2.5 flex-wrap gap-y-2">
           <Link
             to="/admin/requests"
-            className="inline-flex items-center space-x-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all"
+            className="inline-flex items-center space-x-2 bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl shadow-sm transition-all"
           >
             <FileText className="w-4 h-4" />
             <span>Onboarding Queue</span>
             {stats.pendingRequests > 0 && (
-              <span className="bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.2 rounded-full animate-pulse">
+              <span className="bg-amber-400 text-slate-900 text-[10px] font-black px-1.5 py-0.2 rounded-full">
                 {stats.pendingRequests}
               </span>
             )}
@@ -279,17 +274,17 @@ const DashboardHome: React.FC = () => {
 
           <Link
             to="/admin/restaurants"
-            className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
+            className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
           >
-            <StoreIcon className="w-4 h-4 text-emerald-600" />
+            <StoreIcon className="w-4 h-4 text-slate-600" />
             <span>All Restaurants</span>
           </Link>
 
           <Link
             to="/admin/analytics"
-            className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
+            className="inline-flex items-center space-x-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition-colors shadow-2xs"
           >
-            <TrendingUp className="w-4 h-4 text-indigo-600" />
+            <TrendingUp className="w-4 h-4 text-slate-600" />
             <span>Full Analytics</span>
           </Link>
         </div>
@@ -326,12 +321,10 @@ const DashboardHome: React.FC = () => {
         {statCards.map((card, idx) => (
           <div
             key={idx}
-            className={`bg-white rounded-2xl border ${card.borderColor} p-5 shadow-xs transition-all hover:shadow-md ${
-              card.pulse ? "ring-2 ring-amber-400/50" : ""
-            }`}
+            className="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs transition-all hover:shadow-md"
           >
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
+              <span className="text-xs font-bold text-slate-700 uppercase tracking-wider">
                 {card.title}
               </span>
               <div
@@ -341,10 +334,10 @@ const DashboardHome: React.FC = () => {
               </div>
             </div>
             <div className="space-y-1">
-              <p className="text-2xl font-black text-slate-900 tracking-tight">
+              <p className="text-2xl font-black text-slate-900 tracking-tight tabular-nums">
                 {card.value}
               </p>
-              <p className="text-xs text-slate-400 flex items-center">
+              <p className="text-xs text-slate-600 flex items-center">
                 <span>{card.subtitle}</span>
               </p>
             </div>
@@ -360,7 +353,7 @@ const DashboardHome: React.FC = () => {
               <TrendingUp className="w-4 h-4 text-indigo-600" />
               <span>Platform GMV Commerce Growth (Past 7 Days)</span>
             </h2>
-            <p className="text-xs text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-600 mt-0.5">
               Aggregated daily food gross merchandise volume across all restaurant tenants
             </p>
           </div>
@@ -386,23 +379,25 @@ const DashboardHome: React.FC = () => {
                 dataKey="date"
                 tickLine={false}
                 axisLine={{ stroke: "#E2E8F0" }}
-                tick={{ fontSize: 11, fill: "#64748B" }}
+                tick={{ fontSize: 11, fill: "#475569" }}
               />
               <YAxis
                 tickLine={false}
                 axisLine={{ stroke: "#E2E8F0" }}
-                tick={{ fontSize: 11, fill: "#64748B" }}
+                tick={{ fontSize: 11, fill: "#475569" }}
                 tickFormatter={(val) => `৳${val}`}
               />
               <Tooltip
                 formatter={(val: unknown) => [formatCurrency(Number(val) || 0), "Platform GMV"]}
                 contentStyle={{
                   backgroundColor: "#0F172A",
-                  color: "#FFFFFF",
+                  color: "#f8fafc",
                   borderRadius: "12px",
                   border: "none",
                   fontSize: "12px",
                 }}
+                labelStyle={{ color: "#f8fafc", fontWeight: 600 }}
+                itemStyle={{ color: "#93c5fd" }}
               />
               <Area
                 type="monotone"
@@ -427,7 +422,7 @@ const DashboardHome: React.FC = () => {
                 <h3 className="text-base font-bold text-slate-900">
                   New Restaurant Applicants
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Latest onboarding applications awaiting review
                 </p>
               </div>
@@ -441,7 +436,7 @@ const DashboardHome: React.FC = () => {
             </div>
 
             {stats.recentRequests.length === 0 ? (
-              <div className="text-center py-10 text-slate-400 text-xs">
+              <div className="text-center py-10 text-slate-600 text-xs">
                 <CheckCircle className="w-8 h-8 mx-auto mb-2 text-emerald-500 opacity-60" />
                 <p>No pending applications. All onboarding requests have been reviewed.</p>
               </div>
@@ -482,7 +477,7 @@ const DashboardHome: React.FC = () => {
                   <ShieldAlert className="w-4 h-4 text-amber-500" />
                   <span>Restaurants At Risk</span>
                 </h3>
-                <p className="text-xs text-slate-400 mt-0.5">
+                <p className="text-xs text-slate-600 mt-0.5">
                   Subscriptions expiring in 7 days or overdue in grace period
                 </p>
               </div>
@@ -496,7 +491,7 @@ const DashboardHome: React.FC = () => {
             </div>
 
             {stats.restaurantsAtRisk.length === 0 ? (
-              <div className="text-center py-10 text-slate-400 text-xs">
+              <div className="text-center py-10 text-slate-600 text-xs">
                 <CheckCircle className="w-8 h-8 mx-auto mb-2 text-emerald-500 opacity-60" />
                 <p>All tenant subscriptions are in good standing. No accounts at risk.</p>
               </div>

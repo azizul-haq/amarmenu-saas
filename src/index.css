@@ -9,8 +9,26 @@
 
   body {
     @apply bg-bg text-text font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     margin: 0;
     min-height: 100vh;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  table,
+  td,
+  th,
+  time {
+    font-variant-numeric: tabular-nums;
+  }
+
+  :where(input, textarea)::placeholder {
+    color: #64748b;
   }
 }
 
@@ -38,7 +56,7 @@
 
   /* Input styles */
   .input {
-    @apply w-full rounded-lg border border-border bg-white px-4 py-3 text-base text-text placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200;
+    @apply w-full rounded-lg border border-border bg-white px-4 py-3 text-base text-text placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all duration-200;
   }
 
   .label {

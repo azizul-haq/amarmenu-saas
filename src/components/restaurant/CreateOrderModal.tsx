@@ -293,7 +293,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
                 />
               )
             ) : (
-              <div className="py-2 px-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium text-slate-400">
+              <div className="py-2 px-3 bg-slate-100 border border-slate-200 rounded-xl text-xs font-medium text-slate-600">
                 - (No Table / Takeaway Parcel)
               </div>
             )}
@@ -307,7 +307,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
               Customer Name
             </label>
             <div className="relative">
-              <User className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <User className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={customerName}
@@ -322,7 +322,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
               Phone Number
             </label>
             <div className="relative">
-              <Phone className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Phone className="w-3.5 h-3.5 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={customerPhone}
@@ -340,7 +340,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
           <div className="md:col-span-7 space-y-2 border-r border-slate-100 pr-0 md:pr-3">
             <div className="flex items-center justify-between gap-2">
               <div className="relative flex-1">
-                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="text"
                   value={searchItem}
@@ -349,16 +349,16 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
                   className="w-full pl-8 pr-3 py-1.5 bg-slate-100 border border-transparent rounded-xl text-xs text-slate-800 focus:outline-none focus:bg-white focus:border-orange-500"
                 />
               </div>
-              <span className="text-[11px] font-bold text-slate-400 whitespace-nowrap">
+              <span className="text-[11px] font-bold text-slate-600 whitespace-nowrap">
                 {filteredMenuItems.length} dishes
               </span>
             </div>
 
             <div className="max-h-56 overflow-y-auto space-y-1.5 pr-1">
               {loadingData ? (
-                <div className="text-center py-8 text-xs text-slate-400">Loading menu...</div>
+                <div className="text-center py-8 text-xs text-slate-600">Loading menu...</div>
               ) : filteredMenuItems.length === 0 ? (
-                <div className="text-center py-8 text-xs text-slate-400">No dishes found</div>
+                <div className="text-center py-8 text-xs text-slate-600">No dishes found</div>
               ) : (
                 filteredMenuItems.map((item) => (
                   <div
@@ -368,7 +368,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
                     <div className="min-w-0">
                       <p className="text-xs font-bold text-slate-800 truncate">{item.name}</p>
                       {item.name_bn && (
-                        <p className="text-[10px] text-slate-400 truncate">{item.name_bn}</p>
+                        <p className="text-[10px] text-slate-600 truncate">{item.name_bn}</p>
                       )}
                       <p className="text-xs font-extrabold text-orange-600">
                         {formatCurrency(item.base_price)}
@@ -393,14 +393,14 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
             <div>
               <div className="flex items-center justify-between pb-2 border-b border-slate-200/80 mb-2">
                 <span className="text-xs font-bold text-slate-800">Order Items</span>
-                <span className="text-[11px] font-bold text-slate-400">
+                <span className="text-[11px] font-bold text-slate-600">
                   {cart.reduce((s, c) => s + c.quantity, 0)} items
                 </span>
               </div>
 
               <div className="max-h-40 overflow-y-auto space-y-2 pr-1">
                 {cart.length === 0 ? (
-                  <p className="text-xs text-slate-400 text-center py-6">
+                  <p className="text-xs text-slate-600 text-center py-6">
                     No items selected yet. Click + Add on any dish.
                   </p>
                 ) : (
@@ -411,7 +411,7 @@ export const CreateOrderModal: React.FC<CreateOrderModalProps> = ({
                     >
                       <div className="min-w-0 pr-1">
                         <p className="font-bold text-slate-800 truncate">{c.item.name}</p>
-                        <p className="text-[10px] text-slate-400">
+                        <p className="text-[10px] text-slate-600">
                           {formatCurrency(c.item.base_price)} × {c.quantity}
                         </p>
                       </div>

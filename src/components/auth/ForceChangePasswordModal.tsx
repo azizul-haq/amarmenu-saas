@@ -100,7 +100,7 @@ export const ForceChangePasswordModal: React.FC<ForceChangePasswordModalProps> =
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-slate-400 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
+                  className="text-slate-600 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   tabIndex={-1}
                 >
@@ -122,7 +122,7 @@ export const ForceChangePasswordModal: React.FC<ForceChangePasswordModalProps> =
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-slate-400 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
+                  className="text-slate-600 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   tabIndex={-1}
                 >

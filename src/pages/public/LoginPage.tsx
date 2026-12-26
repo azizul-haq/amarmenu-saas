@@ -171,7 +171,7 @@ const LoginPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-slate-400 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
+                  className="text-slate-600 hover:text-slate-600 focus:outline-hidden transition-colors p-1"
                   aria-label={showPassword ? "Hide password" : "Show password"}
                   tabIndex={-1}
                 >
@@ -181,7 +181,7 @@ const LoginPage: React.FC = () => {
             />
 
             <div className="flex items-center justify-between text-sm">
-              <label className="flex items-center text-text-secondary">
+              <label className="flex items-center text-slate-700">
                 <input type="checkbox" className="mr-2 rounded border-border" />
                 Remember me
               </label>

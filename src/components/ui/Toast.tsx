@@ -86,7 +86,7 @@ export const Toast: React.FC<ToastProps> = ({ toast, onDismiss }) => {
       <button
         type="button"
         onClick={handleDismiss}
-        className="p-1 -mr-1 -mt-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-black/5 transition-colors"
+        className="p-1 -mr-1 -mt-1 rounded-md text-slate-600 hover:text-slate-600 hover:bg-black/5 transition-colors"
         aria-label="Dismiss notification"
       >
         <X className="w-4 h-4" />

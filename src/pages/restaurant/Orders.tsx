@@ -507,18 +507,18 @@ const Orders: React.FC = () => {
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Live Filter Search Input */}
         <div className="relative flex-1 max-w-md">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-slate-600 absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search orders by customer, phone, order #, table, or dish..."
-            className="w-full pl-9 pr-8 py-2 bg-white/90 border border-slate-200/80 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-orange-500 shadow-2xs"
+            className="w-full pl-9 pr-8 py-2 bg-white/90 border border-slate-200/80 rounded-xl text-xs text-slate-800 placeholder-slate-500 focus:outline-none focus:border-orange-500 shadow-2xs"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-600"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -559,7 +559,7 @@ const Orders: React.FC = () => {
 
               {/* Order Cards */}
               {col.orders.length === 0 ? (
-                <div className="text-center py-10 text-slate-400 text-xs bg-white/40 rounded-xl border border-dashed border-slate-300/60">
+                <div className="text-center py-10 text-slate-600 text-xs bg-white/40 rounded-xl border border-dashed border-slate-300/60">
                   No active tickets
                 </div>
               ) : (
@@ -586,7 +586,7 @@ const Orders: React.FC = () => {
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-slate-400 font-medium">
+                          <span className="text-[11px] text-slate-600 font-medium">
                             ⏱ {elapsed}
                           </span>
                         </div>
@@ -596,7 +596,7 @@ const Orders: React.FC = () => {
                           <span className="font-mono font-bold text-xs text-slate-800">
                             #{order.order_number}
                           </span>
-                          <span className="font-black text-sm text-slate-900">
+                          <span className="font-black text-sm text-slate-900 tabular-nums">
                             {formatCurrency(order.total)}
                           </span>
                         </div>
@@ -727,7 +727,7 @@ const Orders: React.FC = () => {
                           )}
 
                           {/* Secondary Utilities */}
-                          <div className="flex items-center justify-between text-[11px] pt-1 text-slate-400">
+                          <div className="flex items-center justify-between text-[11px] pt-1 text-slate-600">
                             <button
                               onClick={() => {
                                 setSelectedOrder(order);
@@ -818,7 +818,7 @@ const Orders: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                    <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-700">
                       <th className="py-3 px-4">SL.</th>
                       <th className="py-3 px-4">Order ID</th>
                       <th className="py-3 px-4">Table No</th>
@@ -845,14 +845,14 @@ const Orders: React.FC = () => {
                           className="hover:bg-slate-50/70 transition-colors"
                         >
                           {/* SL. */}
-                          <td className="py-3.5 px-4 font-mono font-bold text-slate-400">
+                          <td className="py-3.5 px-4 font-mono font-bold text-slate-600">
                             {sl}
                           </td>
 
                           {/* Order ID */}
                           <td className="py-3.5 px-4">
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="font-extrabold text-slate-900">
+                              <span className="font-mono font-extrabold text-slate-900">
                                 #{order.order_number}
                               </span>
                               {order.invoice_number && (
@@ -866,7 +866,7 @@ const Orders: React.FC = () => {
                           {/* Table No */}
                           <td className="py-3.5 px-4">
                             {isTakeaway ? (
-                              <span className="text-slate-400 font-bold text-sm">-</span>
+                              <span className="text-slate-600 font-bold text-sm">-</span>
                             ) : (
                               <span className="font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded-md border border-slate-200">
                                 {order.table_number ? `Table ${order.table_number}` : "-"}
@@ -877,7 +877,7 @@ const Orders: React.FC = () => {
                           {/* Waiter */}
                           <td className="py-3.5 px-4">
                             {waiter === "-" ? (
-                              <span className="text-slate-400 italic text-[11px]">- (Pending)</span>
+                              <span className="text-slate-600 italic text-[11px]">- (Pending)</span>
                             ) : (
                               <span className="font-semibold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-200/80">
                                 {waiter}
@@ -892,7 +892,7 @@ const Orders: React.FC = () => {
                                 {customer}
                               </p>
                               {order.customer_phone && (
-                                <p className="text-[10px] text-slate-400 font-mono">
+                                <p className="text-[10px] text-slate-600 font-mono">
                                   {order.customer_phone}
                                 </p>
                               )}

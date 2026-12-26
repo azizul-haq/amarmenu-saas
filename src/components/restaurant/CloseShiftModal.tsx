@@ -140,7 +140,7 @@ export const CloseShiftModal: React.FC<CloseShiftModalProps> = ({
               </button>
             </div>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 font-bold">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-600 font-bold">
                 ৳
               </span>
               <input

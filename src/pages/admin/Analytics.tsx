@@ -11,7 +11,7 @@ import {
   Crown,
   Percent,
   Layers,
-  Sparkles,
+  Wallet,
   AlertTriangle,
 } from "lucide-react";
 import { Card, Button, Loading } from "../../components/ui";
@@ -44,10 +44,11 @@ export const Analytics: React.FC = () => {
   const [data, setData] = useState<PlatformAnalyticsData | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  // Date filters
+  // Date filters & view tabs
   const [preset, setPreset] = useState<"7" | "30" | "90" | "all" | "custom">("30");
   const [customStart, setCustomStart] = useState<string>("");
   const [customEnd, setCustomEnd] = useState<string>("");
+  const [activeTab, setActiveTab] = useState<"sales" | "restaurants">("sales");
 
   const calculateDateBounds = useCallback(
     (p: "7" | "30" | "90" | "all" | "custom") => {
@@ -128,12 +129,30 @@ export const Analytics: React.FC = () => {
       value: pm.amount,
     })) || [];
 
-  const cityChartData =
-    data?.city_distribution.map((cd) => ({
-      name: cd.city,
-      gmv: cd.gmv,
-      restaurants: cd.restaurant_count,
-    })) || [];
+  const toTitleCase = (str: string) =>
+    str
+      .trim()
+      .toLowerCase()
+      .replace(/\b\w/g, (ch) => ch.toUpperCase());
+
+  const cityChartData = Object.values(
+    (data?.city_distribution || []).reduce<
+      Record<string, { name: string; gmv: number; restaurants: number }>
+    >((acc, cd) => {
+      const trimmed = (cd.city || "Unknown").trim() || "Unknown";
+      const key = trimmed.toLowerCase();
+      if (!acc[key]) {
+        acc[key] = {
+          name: toTitleCase(trimmed),
+          gmv: 0,
+          restaurants: 0,
+        };
+      }
+      acc[key].gmv += cd.gmv || 0;
+      acc[key].restaurants += cd.restaurant_count || 0;
+      return acc;
+    }, {})
+  ).sort((a, b) => b.gmv - a.gmv);
 
   return (
     <div className="space-y-6">
@@ -141,63 +160,63 @@ export const Analytics: React.FC = () => {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-4">
         <div>
           <h2 className="text-2xl font-bold text-text flex items-center gap-2">
-            <TrendingUp className="w-7 h-7 text-primary" />
-            Platform Analytics & GMV Oversight
+            <TrendingUp className="w-7 h-7 text-slate-900" />
+            Platform Analytics
           </h2>
           <p className="text-text-secondary text-sm">
-            Cross-tenant Gross Merchandise Volume (GMV), order trends, geographic spread, and SaaS revenue
+            Track restaurant sales, order trends, and subscription revenue.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           {/* Quick preset filters */}
-          <div className="flex bg-bg-subtle p-1 rounded-lg border border-border text-sm">
+          <div className="flex bg-bg-subtle p-1 rounded-lg border border-slate-200 text-sm">
             <button
               onClick={() => setPreset("7")}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 preset === "7"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-text-secondary hover:text-text"
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               7 Days
             </button>
             <button
               onClick={() => setPreset("30")}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 preset === "30"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-text-secondary hover:text-text"
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               30 Days
             </button>
             <button
               onClick={() => setPreset("90")}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 preset === "90"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-text-secondary hover:text-text"
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               90 Days
             </button>
             <button
               onClick={() => setPreset("all")}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 preset === "all"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-text-secondary hover:text-text"
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               All Time
             </button>
             <button
               onClick={() => setPreset("custom")}
-              className={`px-3 py-1.5 rounded-md font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
                 preset === "custom"
-                  ? "bg-primary text-white shadow-sm"
-                  : "text-text-secondary hover:text-text"
+                  ? "bg-slate-900 text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               Custom
@@ -210,6 +229,7 @@ export const Analytics: React.FC = () => {
             variant="outline"
             size="sm"
             disabled={!data}
+            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
           >
             Export Report CSV
           </Button>
@@ -224,7 +244,7 @@ export const Analytics: React.FC = () => {
               <Calendar className="w-4 h-4 text-primary" /> Custom Period:
             </span>
             <div className="flex items-center gap-2">
-              <label htmlFor="platform-start-date" className="text-text-secondary">From:</label>
+              <label htmlFor="platform-start-date" className="text-slate-700">From:</label>
               <input
                 id="platform-start-date"
                 type="date"
@@ -234,7 +254,7 @@ export const Analytics: React.FC = () => {
               />
             </div>
             <div className="flex items-center gap-2">
-              <label htmlFor="platform-end-date" className="text-text-secondary">To:</label>
+              <label htmlFor="platform-end-date" className="text-slate-700">To:</label>
               <input
                 id="platform-end-date"
                 type="date"
@@ -243,7 +263,12 @@ export const Analytics: React.FC = () => {
                 className="input py-1 px-2 text-sm"
               />
             </div>
-            <Button size="sm" onClick={handleApplyCustomDates} disabled={!customStart || !customEnd}>
+            <Button
+              size="sm"
+              onClick={handleApplyCustomDates}
+              disabled={!customStart || !customEnd}
+              className="bg-slate-900 hover:bg-slate-800 text-white"
+            >
               Apply Filter
             </Button>
           </div>
@@ -259,23 +284,23 @@ export const Analytics: React.FC = () => {
 
       {/* 6 High-Impact Platform KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <Card className="p-4 border-l-4 border-l-primary">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Total GMV</span>
-            <DollarSign className="w-4 h-4 text-primary" />
+            <span className="text-xs uppercase font-semibold text-slate-700">Total GMV</span>
+            <DollarSign className="w-4 h-4 text-slate-700" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {formatCurrency(overview?.total_gmv || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Platform food sales</p>
         </Card>
 
-        <Card className="p-4">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Orders Served</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Orders Served</span>
             <ShoppingBag className="w-4 h-4 text-success" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {overview?.total_orders || 0}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">
@@ -285,10 +310,10 @@ export const Analytics: React.FC = () => {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Avg Ticket</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Avg Ticket</span>
             <TrendingUp className="w-4 h-4 text-accent" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {formatCurrency(overview?.avg_order_value || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Average order value</p>
@@ -296,32 +321,32 @@ export const Analytics: React.FC = () => {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">NBR VAT</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">NBR VAT</span>
             <Percent className="w-4 h-4 text-warning" />
           </div>
-          <div className="text-xl font-bold text-warning">
+          <div className="text-xl font-bold text-warning tracking-tight tabular-nums">
             {formatCurrency(overview?.total_vat || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Total tax generated</p>
         </Card>
 
-        <Card className="p-4 border-l-4 border-l-success">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-success">SaaS Revenue</span>
-            <Sparkles className="w-4 h-4 text-success" />
+            <span className="text-xs uppercase font-semibold text-slate-700">SaaS Revenue</span>
+            <Wallet className="w-4 h-4 text-success" />
           </div>
-          <div className="text-xl font-bold text-success">
+          <div className="text-xl font-bold text-success tracking-tight tabular-nums">
             {formatCurrency(overview?.saas_revenue || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Paid subscriptions</p>
         </Card>
 
-        <Card className="p-4">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Tenant Network</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Tenant Network</span>
             <Store className="w-4 h-4 text-primary" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {overview?.active_tenants || 0}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">
@@ -330,8 +355,37 @@ export const Analytics: React.FC = () => {
         </Card>
       </div>
 
-      {/* Main Charts: Daily GMV Trend & Payment Methods */}
-      <div className="grid lg:grid-cols-3 gap-6">
+      {/* Analytics Section Tabs */}
+      <div className="flex border-b border-slate-200 space-x-6 text-sm font-semibold">
+        <button
+          onClick={() => setActiveTab("sales")}
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+            activeTab === "sales"
+              ? "border-slate-900 text-slate-900"
+              : "border-transparent text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <TrendingUp className="w-4 h-4" />
+          Sales &amp; Channels
+        </button>
+        <button
+          onClick={() => setActiveTab("restaurants")}
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
+            activeTab === "restaurants"
+              ? "border-slate-900 text-slate-900"
+              : "border-transparent text-slate-600 hover:text-slate-900"
+          }`}
+        >
+          <Store className="w-4 h-4" />
+          Restaurants &amp; Cities
+        </button>
+      </div>
+
+      {/* TAB 1: SALES & CHANNELS */}
+      {activeTab === "sales" && (
+        <div className="space-y-6">
+          {/* Main Charts: Daily GMV Trend & Payment Methods */}
+          <div className="grid lg:grid-cols-3 gap-6">
         {/* Daily Platform GMV (2 cols) */}
         <Card className="lg:col-span-2 p-5">
           <div className="flex items-center justify-between mb-4">
@@ -344,8 +398,8 @@ export const Analytics: React.FC = () => {
             <ResponsiveContainer width="100%" height={280}>
               <LineChart data={data.daily_trend}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                <XAxis dataKey="label" stroke="#6b7280" tick={{ fontSize: 12 }} />
-                <YAxis stroke="#6b7280" tick={{ fontSize: 12 }} />
+                <XAxis dataKey="label" stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
+                <YAxis stroke="#475569" tick={{ fontSize: 12, fill: "#475569" }} />
                 <Tooltip
                   formatter={(value: number) => [formatCurrency(value), "Platform GMV"]}
                   contentStyle={{
@@ -427,8 +481,40 @@ export const Analytics: React.FC = () => {
         </Card>
       </div>
 
-      {/* Secondary Row: Top Restaurants & Geographic Distribution */}
-      <div className="grid lg:grid-cols-2 gap-6">
+          {/* Order Channels Breakdown */}
+          <Card className="p-5">
+            <div className="flex items-center justify-between mb-4">
+              <div>
+                <h3 className="text-base font-bold text-text flex items-center gap-1.5">
+                  <Layers className="w-4 h-4 text-slate-700" />
+                  Platform Ordering Channels
+                </h3>
+                <p className="text-xs text-text-secondary">Dine-in QR scans vs Counter / POS orders</p>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+              {data?.order_types.map((ot) => (
+                <div key={ot.type} className="p-4 bg-bg-subtle rounded-xl border border-slate-200">
+                  <span className="text-xs font-semibold text-slate-700 uppercase">
+                    {ot.type === "qr" ? "Dine-In QR" : ot.type === "counter" ? "Counter / POS" : ot.type}
+                  </span>
+                  <div className="text-xl font-bold text-text mt-1 tracking-tight tabular-nums">
+                    {formatCurrency(ot.gmv)}
+                  </div>
+                  <p className="text-xs text-text-secondary mt-1 tabular-nums">
+                    {ot.count} orders completed
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Card>
+        </div>
+      )}
+
+      {/* TAB 2: RESTAURANTS & CITIES */}
+      {activeTab === "restaurants" && (
+        <div className="grid lg:grid-cols-2 gap-6">
         {/* Top 10 Restaurants Leaderboard */}
         <Card className="p-5">
           <div className="flex items-center justify-between mb-4">
@@ -459,7 +545,7 @@ export const Analytics: React.FC = () => {
                     <div>
                       <div className="font-semibold text-text flex items-center gap-2">
                         {rest.restaurant_name}
-                        <span className="text-[10px] px-1.5 py-0.5 rounded uppercase font-semibold bg-bg text-text-secondary border border-border">
+                        <span className="text-[10px] px-1.5 py-0.5 rounded uppercase font-semibold bg-bg text-slate-700 border border-border">
                           {rest.plan_code}
                         </span>
                       </div>
@@ -499,8 +585,8 @@ export const Analytics: React.FC = () => {
               <ResponsiveContainer width="100%" height={260}>
                 <BarChart data={cityChartData} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-                  <XAxis type="number" stroke="#6b7280" tick={{ fontSize: 11 }} />
-                  <YAxis dataKey="name" type="category" stroke="#6b7280" tick={{ fontSize: 11 }} width={80} />
+                  <XAxis type="number" stroke="#475569" tick={{ fontSize: 11, fill: "#475569" }} />
+                  <YAxis dataKey="name" type="category" stroke="#475569" tick={{ fontSize: 11, fill: "#475569" }} width={80} />
                   <Tooltip
                     formatter={(val: number) => [formatCurrency(val), "GMV"]}
                     contentStyle={{
@@ -531,36 +617,8 @@ export const Analytics: React.FC = () => {
             </div>
           )}
         </Card>
-      </div>
-
-      {/* Bottom Grid: Order Channels Breakdown */}
-      <Card className="p-5">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h3 className="text-base font-bold text-text flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-accent" />
-              Platform Ordering Channels
-            </h3>
-            <p className="text-xs text-text-secondary">Dine-in QR scans vs Counter / POS orders</p>
-          </div>
         </div>
-
-        <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
-          {data?.order_types.map((ot) => (
-            <div key={ot.type} className="p-4 bg-bg-subtle rounded-xl border border-border">
-              <span className="text-xs font-semibold text-text-secondary uppercase">
-                {ot.type === "qr" ? "Dine-In QR" : ot.type === "counter" ? "Counter / POS" : ot.type}
-              </span>
-              <div className="text-xl font-bold text-text mt-1">
-                {formatCurrency(ot.gmv)}
-              </div>
-              <p className="text-xs text-text-secondary mt-1">
-                {ot.count} orders completed
-              </p>
-            </div>
-          ))}
-        </div>
-      </Card>
+      )}
     </div>
   );
 };

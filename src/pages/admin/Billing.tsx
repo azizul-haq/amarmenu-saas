@@ -355,6 +355,7 @@ export const Billing: React.FC = () => {
             icon={<RefreshCw className={`w-4 h-4 ${sweeping ? "animate-spin" : ""}`} />}
             onClick={handleRunSweep}
             disabled={sweeping}
+            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
             title="Scan subscriptions and assign grace period or auto-lock suspended accounts"
           >
             {sweeping ? "Sweeping..." : "Run Grace & Lock Sweep"}
@@ -366,6 +367,7 @@ export const Billing: React.FC = () => {
             icon={<Download className="w-4 h-4" />}
             onClick={() => exportSubscriptionInvoicesCSV(overview?.invoices || [])}
             disabled={!overview?.invoices.length}
+            className="bg-white border border-slate-300 text-slate-700 hover:bg-slate-50"
           >
             Export Invoices CSV
           </Button>
@@ -390,10 +392,10 @@ export const Billing: React.FC = () => {
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Platform MRR</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Platform MRR</span>
             <DollarSign className="w-4 h-4 text-success" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {formatCurrency(metrics?.total_mrr || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Monthly Recurring</p>
@@ -401,21 +403,21 @@ export const Billing: React.FC = () => {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Projected ARR</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Projected ARR</span>
             <TrendingUp className="w-4 h-4 text-primary" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {formatCurrency(metrics?.total_arr || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Annual Recurring</p>
         </Card>
 
-        <Card className="p-4 border-l-4 border-l-warning">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-warning">Pending Review</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Pending Review</span>
             <Clock className="w-4 h-4 text-warning" />
           </div>
-          <div className="text-xl font-bold text-warning">
+          <div className="text-xl font-bold text-warning tracking-tight tabular-nums">
             {metrics?.pending_verifications || 0}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">bKash/Nagad to verify</p>
@@ -423,10 +425,10 @@ export const Billing: React.FC = () => {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Active Paying</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Active Paying</span>
             <CheckCircle2 className="w-4 h-4 text-success" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {metrics?.active_subscriptions || 0}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">Paid accounts</p>
@@ -434,21 +436,21 @@ export const Billing: React.FC = () => {
 
         <Card className="p-4">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-text-secondary">Free Trials</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Free Trials</span>
             <Layers className="w-4 h-4 text-primary" />
           </div>
-          <div className="text-xl font-bold text-text">
+          <div className="text-xl font-bold text-text tracking-tight tabular-nums">
             {metrics?.trial_subscriptions || 0}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">In 14-day trial</p>
         </Card>
 
-        <Card className="p-4 border-l-4 border-l-error">
+        <Card className="p-4 border border-slate-200 bg-white">
           <div className="flex items-center justify-between mb-1">
-            <span className="text-xs uppercase font-semibold text-error">Overdue / Locked</span>
+            <span className="text-xs uppercase font-semibold text-slate-700">Overdue / Locked</span>
             <XCircle className="w-4 h-4 text-error" />
           </div>
-          <div className="text-xl font-bold text-error">
+          <div className="text-xl font-bold text-error tracking-tight tabular-nums">
             {(metrics?.grace_subscriptions || 0) + (metrics?.suspended_subscriptions || 0)}
           </div>
           <p className="text-[10px] text-text-secondary mt-1">
@@ -461,9 +463,9 @@ export const Billing: React.FC = () => {
       <div className="flex border-b border-border space-x-6 text-sm font-semibold">
         <button
           onClick={() => setActiveTab("pending")}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors ${
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "pending"
-              ? "border-primary text-primary"
+              ? "border-slate-900 text-slate-900"
               : "border-transparent text-text-secondary hover:text-text"
           }`}
         >
@@ -472,9 +474,9 @@ export const Billing: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab("subscriptions")}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors ${
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "subscriptions"
-              ? "border-primary text-primary"
+              ? "border-slate-900 text-slate-900"
               : "border-transparent text-text-secondary hover:text-text"
           }`}
         >
@@ -483,9 +485,9 @@ export const Billing: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab("invoices")}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors ${
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "invoices"
-              ? "border-primary text-primary"
+              ? "border-slate-900 text-slate-900"
               : "border-transparent text-text-secondary hover:text-text"
           }`}
         >
@@ -494,9 +496,9 @@ export const Billing: React.FC = () => {
         </button>
         <button
           onClick={() => setActiveTab("plans")}
-          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors ${
+          className={`pb-3 flex items-center gap-2 border-b-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40 ${
             activeTab === "plans"
-              ? "border-primary text-primary"
+              ? "border-slate-900 text-slate-900"
               : "border-transparent text-text-secondary hover:text-text"
           }`}
         >
@@ -519,7 +521,7 @@ export const Billing: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-bg-subtle text-text-secondary border-b border-border uppercase font-semibold">
+              <thead className="bg-bg-subtle text-slate-700 border-b border-border uppercase font-semibold">
                 <tr>
                   <th className="py-3 px-4">Invoice #</th>
                   <th className="py-3 px-4">Restaurant</th>
@@ -535,7 +537,7 @@ export const Billing: React.FC = () => {
                 {pendingInvoices.length === 0 ? (
                   <tr>
                     <td colSpan={8} className="py-8 text-center text-text-secondary text-sm">
-                      No pending payment verifications! All tenant payments are up to date. 🎉
+                      No pending payment verifications! All tenant payments are up to date.
                     </td>
                   </tr>
                 ) : (
@@ -573,6 +575,7 @@ export const Billing: React.FC = () => {
                           <Button
                             size="sm"
                             variant="primary"
+                            className="bg-slate-900 hover:bg-slate-800 text-white"
                             icon={<CheckCircle2 className="w-3.5 h-3.5" />}
                             onClick={() => {
                               setApprovingInvoice(inv);
@@ -620,7 +623,7 @@ export const Billing: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-bg-subtle text-text-secondary border-b border-border uppercase font-semibold">
+              <thead className="bg-bg-subtle text-slate-700 border-b border-border uppercase font-semibold">
                 <tr>
                   <th className="py-3 px-4">Restaurant</th>
                   <th className="py-3 px-4">Plan Tier</th>
@@ -713,7 +716,7 @@ export const Billing: React.FC = () => {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-bg-subtle text-text-secondary border-b border-border uppercase font-semibold">
+              <thead className="bg-bg-subtle text-slate-700 border-b border-border uppercase font-semibold">
                 <tr>
                   <th className="py-3 px-4">Invoice #</th>
                   <th className="py-3 px-4">Restaurant</th>
@@ -803,6 +806,7 @@ export const Billing: React.FC = () => {
             <Button
               variant="primary"
               size="sm"
+              className="bg-slate-900 hover:bg-slate-800 text-white"
               icon={<Plus className="w-4 h-4" />}
               onClick={handleOpenCreatePlan}
             >
@@ -850,7 +854,7 @@ export const Billing: React.FC = () => {
                       <div>
                         <div className="flex items-center gap-2">
                           <h4 className="text-xl font-black text-text">{p.display_name}</h4>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-bg-subtle text-text-secondary border border-border uppercase">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-bg-subtle text-slate-700 border border-border uppercase">
                             {p.name}
                           </span>
                         </div>
@@ -881,7 +885,7 @@ export const Billing: React.FC = () => {
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2 rounded bg-bg-subtle border border-border">
-                        <span className="text-[10px] uppercase font-bold text-text-secondary block">
+                        <span className="text-[10px] uppercase font-bold text-slate-700 block">
                           Table Limit
                         </span>
                         <span className="font-bold text-text">
@@ -889,7 +893,7 @@ export const Billing: React.FC = () => {
                         </span>
                       </div>
                       <div className="p-2 rounded bg-bg-subtle border border-border">
-                        <span className="text-[10px] uppercase font-bold text-text-secondary block">
+                        <span className="text-[10px] uppercase font-bold text-slate-700 block">
                           Staff Accounts
                         </span>
                         <span className="font-bold text-text">
@@ -910,7 +914,7 @@ export const Billing: React.FC = () => {
                           ) : (
                             <span className="w-3.5 h-3.5 flex items-center justify-center font-bold text-gray-300 shrink-0">✕</span>
                           )}
-                          <span className={feat.enabled ? "text-text font-medium" : "text-gray-400 line-through"}>
+                          <span className={feat.enabled ? "text-text font-medium" : "text-slate-600 line-through"}>
                             {feat.label}
                           </span>
                         </li>
@@ -1004,6 +1008,7 @@ export const Billing: React.FC = () => {
               <Button
                 variant="primary"
                 size="sm"
+                className="bg-slate-900 hover:bg-slate-800 text-white"
                 onClick={handleConfirmApprove}
                 disabled={processingAction || !typedVerifyAmount || parseFloat(typedVerifyAmount) <= 0}
               >
@@ -1127,7 +1132,7 @@ export const Billing: React.FC = () => {
               >
                 Cancel
               </Button>
-              <Button type="submit" variant="primary" size="sm" disabled={processingAction}>
+              <Button type="submit" variant="primary" size="sm" className="bg-slate-900 hover:bg-slate-800 text-white" disabled={processingAction}>
                 {processingAction ? "Saving..." : "Save Changes"}
               </Button>
             </div>
@@ -1292,7 +1297,7 @@ export const Billing: React.FC = () => {
               >
                 Cancel
               </Button>
-              <Button type="submit" variant="primary" size="sm" disabled={processingAction}>
+              <Button type="submit" variant="primary" size="sm" className="bg-slate-900 hover:bg-slate-800 text-white" disabled={processingAction}>
                 {processingAction ? "Saving..." : "Save Plan"}
               </Button>
             </div>

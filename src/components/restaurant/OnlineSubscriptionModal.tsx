@@ -148,7 +148,7 @@ export const OnlineSubscriptionModal: React.FC<OnlineSubscriptionModalProps> = (
                 <span className="text-emerald-600 font-bold">{formatCurrency(successData.amount)}</span>{" "}
                 has been marked as <strong>PAID</strong>.
               </p>
-              <div className="text-xs text-slate-400 bg-slate-50 p-2.5 rounded-lg border border-slate-200 inline-block font-mono">
+              <div className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 inline-block font-mono">
                 Your restaurant subscription is now active. Refreshing dashboard...
               </div>
             </div>
@@ -163,7 +163,7 @@ export const OnlineSubscriptionModal: React.FC<OnlineSubscriptionModalProps> = (
 
               {/* Step 1: Select Plan */}
               <div>
-                <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
                   1. Select Plan Tier
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -181,7 +181,7 @@ export const OnlineSubscriptionModal: React.FC<OnlineSubscriptionModalProps> = (
                       <div className="font-bold text-sm text-slate-900">{plan.name}</div>
                       <div className="text-xs text-orange-600 font-bold mt-1">
                         {formatCurrency(billingCycle === "yearly" ? plan.yearly / 12 : plan.monthly)}
-                        <span className="text-[10px] text-slate-400 font-normal">/mo</span>
+                        <span className="text-[10px] text-slate-600 font-normal">/mo</span>
                       </div>
                     </button>
                   ))}
@@ -220,7 +220,7 @@ export const OnlineSubscriptionModal: React.FC<OnlineSubscriptionModalProps> = (
               {/* Step 2: Payment Gateway */}
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
                     2. Instant Payment Gateway
                   </label>
                   <span className="text-xs font-bold text-orange-600">

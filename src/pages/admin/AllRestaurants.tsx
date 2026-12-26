@@ -632,7 +632,7 @@ const InfoItem: React.FC<InfoItemProps> = ({
 
   return (
     <div className={fullWidth ? "sm:col-span-2" : ""}>
-      <label className="text-xs text-text-secondary">{label}</label>
+      <label className="text-xs text-slate-700">{label}</label>
       {link ? (
         <a href={link} className="block text-text hover:text-accent truncate">
           {value}

@@ -8,8 +8,8 @@ export default {
         "bg-subtle": "#F8FAFC",
         "bg-canvas": "#F1F5F9",
         text: "#0F172A",
-        "text-secondary": "#64748B",
-        "text-muted": "#94A3B8",
+        "text-secondary": "#475569",
+        "text-muted": "#64748B",
         accent: "#EA580C",
         "accent-hover": "#C2410C",
         "accent-subtle": "#FFF7ED",
@@ -46,7 +46,8 @@ export default {
         "info-subtle": "#EFF6FF",
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
+        sans: ["Geist", "Hind Siliguri", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
       fontSize: {
         xs: ["12px", { lineHeight: "1.5", letterSpacing: "-0.01em" }],

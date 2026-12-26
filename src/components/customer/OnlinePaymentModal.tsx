@@ -142,7 +142,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                 </span>
               </div>
               <p className="text-[11px] opacity-90 mt-0.5">
-                {restaurantName} • Order #{orderNumber}
+                {restaurantName} • Order <span className="font-mono">#{orderNumber}</span>
               </p>
             </div>
           </div>
@@ -167,12 +167,12 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
           {/* Amount Badge */}
           <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-center justify-between">
             <div>
-              <span className="text-[11px] font-bold text-gray-500 uppercase tracking-wider block">
+              <span className="text-[11px] font-bold text-slate-700 uppercase tracking-wider block">
                 Total Payable Amount
               </span>
-              <span className="text-[10px] text-gray-400">Includes VAT & Taxes</span>
+              <span className="text-[10px] text-slate-600">Includes VAT & Taxes</span>
             </div>
-            <span className="text-xl font-black text-gray-900 tracking-tight">
+            <span className="text-xl font-black text-gray-900 tracking-tight tabular-nums">
               {formatCurrency(payableTotal)}
             </span>
           </div>
@@ -199,7 +199,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                     }`}
                   >
                     <Smartphone
-                      className={`w-5 h-5 ${gateway === "bkash" ? "text-[#E2136E]" : "text-gray-400"}`}
+                      className={`w-5 h-5 ${gateway === "bkash" ? "text-[#E2136E]" : "text-slate-600"}`}
                     />
                     <span className="text-xs font-bold text-gray-800">bKash</span>
                     <span className="text-[10px] font-semibold text-pink-600">MFS Wallet</span>
@@ -219,7 +219,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                     }`}
                   >
                     <Wallet
-                      className={`w-5 h-5 ${gateway === "nagad" ? "text-[#F7941D]" : "text-gray-400"}`}
+                      className={`w-5 h-5 ${gateway === "nagad" ? "text-[#F7941D]" : "text-slate-600"}`}
                     />
                     <span className="text-xs font-bold text-gray-800">Nagad</span>
                     <span className="text-[10px] font-semibold text-orange-600">Postal MFS</span>
@@ -239,7 +239,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                     }`}
                   >
                     <CreditCard
-                      className={`w-5 h-5 ${gateway === "sslcommerz" ? "text-[#0B3B60]" : "text-gray-400"}`}
+                      className={`w-5 h-5 ${gateway === "sslcommerz" ? "text-[#0B3B60]" : "text-slate-600"}`}
                     />
                     <span className="text-xs font-bold text-gray-800">Card / Net</span>
                     <span className="text-[10px] font-semibold text-blue-600">SSLCOMMERZ</span>
@@ -271,7 +271,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                     required
                     className="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl focus:ring-2 focus:ring-accent focus:outline-hidden font-mono"
                   />
-                  <p className="text-[10px] text-gray-500 mt-1">
+                  <p className="text-[10px] text-slate-600 mt-1">
                     🧪 Sandbox demo environment: Any 11-digit Bangladeshi mobile number will work.
                   </p>
                 </div>
@@ -472,7 +472,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                 <h3 className="text-xl font-black text-gray-900 tracking-tight">
                   Payment Successful!
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="text-xs text-slate-600 mt-1">
                   বিল সফলভাবে পরিশোধ করা হয়েছে। ধন্যবাদ!
                 </p>
               </div>
@@ -480,7 +480,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
               {/* Transaction Summary Card */}
               <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs space-y-2.5 text-left">
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500">Transaction ID (TrxID):</span>
+                  <span className="text-slate-600">Transaction ID (TrxID):</span>
                   <div className="flex items-center gap-1.5">
                     <span className="font-mono font-black text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
                       {completion.transaction_id}
@@ -488,7 +488,7 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyTrx}
-                      className="text-gray-400 hover:text-gray-600 p-0.5"
+                      className="text-slate-600 hover:text-gray-600 p-0.5"
                       title="Copy TrxID"
                     >
                       {copiedTrx ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -497,12 +497,12 @@ export const OnlinePaymentModal: React.FC<OnlinePaymentModalProps> = ({
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500">Invoice Number:</span>
+                  <span className="text-slate-600">Invoice Number:</span>
                   <span className="font-mono font-bold text-gray-900">{completion.invoice_number}</span>
                 </div>
 
                 <div className="flex justify-between items-center">
-                  <span className="text-gray-500">Payment Gateway:</span>
+                  <span className="text-slate-600">Payment Gateway:</span>
                   <span className="font-black text-gray-900 uppercase">{completion.method}</span>
                 </div>
 

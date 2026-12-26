@@ -187,7 +187,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
   return (
     <div ref={dropdownRef} className={`relative ${className}`}>
       <div className="relative">
-        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+        <Search className="w-3.5 h-3.5 text-slate-600 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
         <input
           ref={inputRef}
           type="text"
@@ -200,7 +200,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
           placeholder={getPlaceholder()}
           className={`w-full ${
             compact ? "max-w-[240px] sm:max-w-xs md:max-w-sm" : "w-64 sm:w-80 md:w-96"
-          } pl-8 pr-7 py-1.5 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-lg text-xs text-slate-800 placeholder-slate-400 focus:outline-none transition-colors shadow-2xs`}
+          } pl-8 pr-7 py-1.5 bg-slate-50 hover:bg-slate-100/80 focus:bg-white border border-slate-200 focus:border-slate-400 rounded-lg text-xs text-slate-800 placeholder-slate-500 focus:outline-none transition-colors shadow-2xs`}
         />
         {query && (
           <button
@@ -209,7 +209,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
               setOrderResults([]);
               setRestaurantResults([]);
             }}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded"
+            className="absolute right-2 top-1/2 -translate-y-1/2 text-slate-600 hover:text-slate-600 p-0.5 rounded"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -228,7 +228,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
             {/* Super Admin: Restaurants */}
             {restaurantResults.length > 0 && (
               <div className="p-2">
-                <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                   Restaurants
                 </p>
                 {restaurantResults.map((r) => (
@@ -245,7 +245,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
                         <p className="text-xs font-bold text-slate-800 truncate group-hover:text-orange-600">
                           {r.name}
                         </p>
-                        <p className="text-[11px] text-slate-400 truncate">
+                        <p className="text-[11px] text-slate-600 truncate">
                           {r.city ? `${r.city} • ` : ""}{r.email || r.phone}
                         </p>
                       </div>
@@ -261,7 +261,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
             {/* Orders */}
             {orderResults.length > 0 && (
               <div className="p-2">
-                <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <p className="px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-600">
                   Orders ({orderResults.length})
                 </p>
                 {orderResults.map((o) => (
@@ -276,11 +276,11 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
                       </div>
                       <div className="truncate">
                         <div className="flex items-center space-x-1.5">
-                          <span className="text-xs font-bold text-slate-900 group-hover:text-orange-600">
+                          <span className="text-xs font-mono font-bold text-slate-900 group-hover:text-orange-600">
                             #{o.order_number}
                           </span>
                           {o.table_number && (
-                            <span className="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded font-medium">
+                            <span className="text-[10px] px-1.5 py-0.2 bg-slate-200 text-slate-700 rounded font-medium tabular-nums">
                               T-{o.table_number}
                             </span>
                           )}
@@ -290,7 +290,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
                           {o.customer_phone ? `(${o.customer_phone})` : ""}
                           {o.waiter_name ? ` • Waiter: ${o.waiter_name}` : ""}
                           {o.items && o.items.length > 0 && (
-                            <span className="text-slate-400">
+                            <span className="text-slate-600">
                               {" • "}
                               {o.items.map((it) => `${it.quantity}x ${it.name}`).join(", ")}
                             </span>
@@ -299,7 +299,7 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
                       </div>
                     </div>
                     <div className="text-right flex-shrink-0 ml-2">
-                      <p className="text-xs font-extrabold text-slate-900">
+                      <p className="text-xs font-extrabold text-slate-900 tabular-nums">
                         {formatCurrency(o.total)}
                       </p>
                       <span className="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wide bg-slate-100 text-slate-600">
@@ -312,10 +312,10 @@ export const RoleBasedSearchBar: React.FC<{ className?: string; compact?: boolea
             )}
 
             {!loading && restaurantResults.length === 0 && orderResults.length === 0 && (
-              <div className="p-8 text-center text-slate-400">
+              <div className="p-8 text-center text-slate-600">
                 <Search className="w-8 h-8 mx-auto mb-2 opacity-40" />
                 <p className="text-xs font-medium">No results found matching "{query}"</p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   Try searching by customer name, phone, order #, or dish
                 </p>
               </div>

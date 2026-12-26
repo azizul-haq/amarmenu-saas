@@ -267,7 +267,7 @@ export const ZReportModal: React.FC<ZReportModalProps> = ({
           </div>
 
           {/* Footer */}
-          <div className="pt-3 text-center text-[9px] text-gray-400">
+          <div className="pt-3 text-center text-[9px] text-slate-600">
             Generated via AmarMenu POS &bull; amarmenu.com
           </div>
         </div>

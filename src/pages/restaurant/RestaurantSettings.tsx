@@ -259,6 +259,8 @@ const RestaurantSettings: React.FC = () => {
                 <img
                   src={currentLogoUrl}
                   alt={restaurant.name}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-contain p-2"
                 />
               ) : (

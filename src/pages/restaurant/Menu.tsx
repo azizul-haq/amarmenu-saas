@@ -216,6 +216,8 @@ const Menu: React.FC = () => {
                     <img
                       src={item.image_url}
                       alt={item.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                       onError={(e) => {
                         e.currentTarget.style.display = "none";
@@ -668,6 +670,8 @@ const ItemModal: React.FC<ItemModalProps> = ({
               <img
                 src={formData.image_url}
                 alt="Preview"
+                loading="lazy"
+                decoding="async"
                 className="w-20 h-20 object-cover rounded-lg border border-border bg-white shrink-0"
                 onError={(e) => {
                   (e.target as HTMLImageElement).src =

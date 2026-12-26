@@ -454,6 +454,7 @@ const CustomerMenuContent: React.FC = () => {
                           alt={item.name}
                           className="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
                           loading="lazy"
+                          decoding="async"
                           onError={(e) => {
                             const target = e.currentTarget;
                             target.onerror = null;
@@ -838,6 +839,8 @@ const ItemCustomizationModal: React.FC<ItemCustomizationModalProps> = ({
           <img
             src={item.image_url}
             alt={item.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-44 object-cover rounded-xl"
             onError={(e) => {
               e.currentTarget.style.display = "none";

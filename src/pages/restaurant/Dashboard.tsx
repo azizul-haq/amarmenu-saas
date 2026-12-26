@@ -447,26 +447,6 @@ const RestaurantDashboard: React.FC = () => {
           ))}
         </div>
 
-        {/* Public Storefront Link Shortcut */}
-        {restaurant?.slug && !isCollapsed && (
-          <div className="px-3 pb-2">
-            <a
-              href={`/menu/${restaurant.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-800/60 hover:bg-slate-800 text-xs text-slate-300 hover:text-white transition-colors border border-slate-700/50"
-            >
-              <div className="flex items-center space-x-2 truncate">
-                <ExternalLink className="w-3.5 h-3.5 text-orange-400 flex-shrink-0" />
-                <span className="truncate">Customer Menu</span>
-              </div>
-              <span className="text-[10px] text-slate-300 bg-slate-700 px-1.5 py-0.5 rounded">
-                Live QR
-              </span>
-            </a>
-          </div>
-        )}
-
         {/* Staff Profile & Logout Footer */}
         <div className="p-3 border-t border-slate-800/80 bg-slate-950/40">
           <div

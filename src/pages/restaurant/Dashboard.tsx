@@ -345,7 +345,7 @@ const RestaurantDashboard: React.FC = () => {
             to="/restaurant"
             className="flex items-center space-x-3 overflow-hidden"
           >
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-tr ${roleConfig.brandBadgeGrad} flex items-center justify-center flex-shrink-0 transition-all duration-300 overflow-hidden`}>
+            <div className="w-10 h-10 rounded-lg bg-slate-800 ring-1 ring-white/15 flex items-center justify-center flex-shrink-0 transition-all duration-300 overflow-hidden">
               {restaurant?.logo_url ? (
                 <img
                   src={restaurant.logo_url}

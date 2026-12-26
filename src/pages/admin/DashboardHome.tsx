@@ -523,7 +523,7 @@ const DashboardHome: React.FC = () => {
                     </div>
                     <Link
                       to="/admin/billing"
-                      className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-semibold text-[11px] transition-colors"
+                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-[11px] transition-colors"
                     >
                       Manage
                     </Link>
@@ -532,75 +532,6 @@ const DashboardHome: React.FC = () => {
               </div>
             )}
           </div>
-        </div>
-      </div>
-
-      {/* Operational Modules Shortcut Grid */}
-      <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs">
-        <h3 className="text-base font-bold text-slate-900 mb-4">
-          Platform Operations & Quick Navigation
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-          <Link
-            to="/admin/requests"
-            className="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all group"
-          >
-            <div className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 mb-2 group-hover:scale-105 transition-transform">
-              <FileText className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
-              Onboarding Queue
-            </h4>
-            <p className="text-[11px] text-slate-500">
-              Verify licenses, approve restaurants, issue credentials.
-            </p>
-          </Link>
-
-          <Link
-            to="/admin/restaurants"
-            className="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all group"
-          >
-            <div className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-2 group-hover:scale-105 transition-transform">
-              <StoreIcon className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
-              Tenant Management
-            </h4>
-            <p className="text-[11px] text-slate-500">
-              View branches, suspend/activate, inspect menus.
-            </p>
-          </Link>
-
-          <Link
-            to="/admin/billing"
-            className="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all group"
-          >
-            <div className="w-9 h-9 rounded-lg bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 mb-2 group-hover:scale-105 transition-transform">
-              <CreditCard className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
-              SaaS Subscriptions
-            </h4>
-            <p className="text-[11px] text-slate-500">
-              Plans, verify bKash TrxIDs, unlock accounts, MRR tracking.
-            </p>
-          </Link>
-
-          <Link
-            to="/admin/analytics"
-            className="p-4 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/30 transition-all group"
-          >
-            <div className="w-9 h-9 rounded-lg bg-violet-50 border border-violet-200 flex items-center justify-center text-violet-600 mb-2 group-hover:scale-105 transition-transform">
-              <TrendingUp className="w-5 h-5" />
-            </div>
-            <h4 className="font-bold text-xs text-slate-900 mb-0.5">
-              Platform Analytics
-            </h4>
-            <p className="text-[11px] text-slate-500">
-              Leaderboards, regional breakdown, GMV trends.
-            </p>
-          </Link>
         </div>
       </div>
     </div>

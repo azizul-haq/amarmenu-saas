@@ -7,7 +7,6 @@ import {
   useLocation,
 } from "react-router-dom";
 import {
-  Shield,
   LogOut,
   LayoutDashboard,
   FileText,
@@ -19,6 +18,9 @@ import {
   Clock,
   Menu as MenuIcon,
   X,
+  Lock,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { useAuth } from "../../context/AuthContext";
 import { supabase } from "../../config/supabase";
@@ -50,6 +52,54 @@ const AdminDashboard: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [pendingRequestsCount, setPendingRequestsCount] = useState<number>(0);
   const [currentTime, setCurrentTime] = useState<string>("");
+
+  // Account & Security modal state
+  const [showProfileModal, setShowProfileModal] = useState(false);
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [passwordSuccess, setPasswordSuccess] = useState<string | null>(null);
+
+  const handleOpenProfileModal = () => {
+    setNewPassword("");
+    setConfirmPassword("");
+    setPasswordError(null);
+    setPasswordSuccess(null);
+    setShowProfileModal(true);
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+    setPasswordSuccess(null);
+
+    if (newPassword.length < 8) {
+      setPasswordError("New password must be at least 8 characters long.");
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setPasswordError("Passwords do not match.");
+      return;
+    }
+
+    setPasswordLoading(true);
+    try {
+      const { error: updateErr } = await supabase.auth.updateUser({
+        password: newPassword,
+      });
+      if (updateErr) throw updateErr;
+      setPasswordSuccess("Password updated successfully.");
+      setNewPassword("");
+      setConfirmPassword("");
+    } catch (err) {
+      setPasswordError(
+        err instanceof Error ? err.message : "Failed to update password."
+      );
+    } finally {
+      setPasswordLoading(false);
+    }
+  };
 
   const toggleCollapse = () => {
     setIsCollapsed((prev) => {
@@ -162,21 +212,48 @@ const AdminDashboard: React.FC = () => {
         } ${isCollapsed ? "lg:w-20" : "lg:w-64"}`}
       >
         {/* Brand Header */}
-        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80">
+        <div className="h-16 px-4 flex items-center justify-between border-b border-slate-800/80 bg-[#0B0F0C]">
           <Link
             to="/admin"
             className="flex items-center space-x-3 overflow-hidden"
           >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-950/40 flex-shrink-0">
-              <Shield className="w-5 h-5 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-[#0B0F0C] border border-white/15 flex items-center justify-center flex-shrink-0">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                />
+                <path
+                  d="M6.5 13.5C8.5 10.5 11.5 10.5 13.5 8.5C14.8 7.2 16 7 17.5 7.5"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M7 16.5C9 13.8 12 13.8 14 11.8C15.3 10.5 16.5 10.2 18 10.8"
+                  stroke="#FFFFFF"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
             </div>
             {!isCollapsed && (
               <div className="truncate">
-                <span className="font-bold text-base text-white tracking-tight block truncate">
-                  AmarMenu Admin
+                <span className="font-bold text-base text-white tracking-tight block truncate leading-tight">
+                  AmarMenu
                 </span>
-                <span className="text-[11px] text-indigo-400 font-medium block truncate">
-                  Super Admin Console
+                <span className="text-[11px] text-slate-400 font-medium block truncate">
+                  Super Admin
                 </span>
               </div>
             )}
@@ -265,11 +342,16 @@ const AdminDashboard: React.FC = () => {
         <div className="p-3 border-t border-slate-800/80 bg-slate-950/40">
           <div
             className={`flex items-center ${
-              isCollapsed ? "justify-center" : "justify-between"
+              isCollapsed ? "justify-center" : "justify-between gap-2"
             }`}
           >
             {!isCollapsed && (
-              <div className="flex items-center space-x-3 overflow-hidden">
+              <button
+                type="button"
+                onClick={handleOpenProfileModal}
+                className="flex items-center space-x-3 overflow-hidden text-left flex-1 p-1.5 -m-1.5 rounded-xl hover:bg-slate-800/70 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/40"
+                title="Account & Security Settings"
+              >
                 <div className="w-9 h-9 rounded-full bg-indigo-950 border border-indigo-700/60 flex items-center justify-center text-sm font-bold text-indigo-300 flex-shrink-0">
                   {platformAdmin?.email?.charAt(0).toUpperCase() || "A"}
                 </div>
@@ -281,7 +363,7 @@ const AdminDashboard: React.FC = () => {
                     <span>Super Administrator</span>
                   </p>
                 </div>
-              </div>
+              </button>
             )}
 
             <button
@@ -346,6 +428,133 @@ const AdminDashboard: React.FC = () => {
           </Routes>
         </main>
       </div>
+
+      {/* Super Admin Account & Security Modal */}
+      {showProfileModal && (
+        <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md border border-slate-200 overflow-hidden">
+            <div className="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+              <div className="flex items-center space-x-2.5">
+                <Lock className="w-4 h-4 text-slate-300" />
+                <h3 className="font-bold text-sm tracking-tight">
+                  Account &amp; Security
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowProfileModal(false)}
+                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-5">
+              {/* Admin Details */}
+              <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600 font-medium">Name</span>
+                  <span className="font-semibold text-slate-900">
+                    {platformAdmin?.email?.split("@")[0] ||
+                      user?.email?.split("@")[0] ||
+                      "Super Admin"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600 font-medium">Email</span>
+                  <span className="font-mono text-slate-900">
+                    {platformAdmin?.email || user?.email || "—"}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-slate-600 font-medium">Role</span>
+                  <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-800 font-semibold text-[11px]">
+                    Super Administrator
+                  </span>
+                </div>
+              </div>
+
+              {/* Change Password Form */}
+              <form onSubmit={handleChangePassword} className="space-y-3.5">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Change Password
+                </h4>
+
+                {passwordError && (
+                  <div className="p-2.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                    <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                    <span>{passwordError}</span>
+                  </div>
+                )}
+
+                {passwordSuccess && (
+                  <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
+                    <span>{passwordSuccess}</span>
+                  </div>
+                )}
+
+                <div>
+                  <label
+                    htmlFor="admin-new-password"
+                    className="block text-xs font-semibold text-slate-700 mb-1"
+                  >
+                    New Password
+                  </label>
+                  <input
+                    id="admin-new-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="Minimum 8 characters"
+                    className="input py-2 text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="admin-confirm-password"
+                    className="block text-xs font-semibold text-slate-700 mb-1"
+                  >
+                    Confirm Password
+                  </label>
+                  <input
+                    id="admin-confirm-password"
+                    type="password"
+                    required
+                    minLength={8}
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="Re-enter new password"
+                    className="input py-2 text-sm"
+                  />
+                </div>
+
+                <div className="flex justify-end gap-2 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowProfileModal(false)}
+                    disabled={passwordLoading}
+                    className="px-3.5 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold transition-colors"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={passwordLoading}
+                    className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors disabled:opacity-50"
+                  >
+                    {passwordLoading ? "Updating..." : "Update Password"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

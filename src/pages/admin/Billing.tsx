@@ -14,7 +14,7 @@ import {
   Search,
   Plus,
   Edit,
-  Archive,
+  Trash2,
   Check,
 } from "lucide-react";
 import { Card, Button, Loading } from "../../components/ui";
@@ -814,9 +814,17 @@ export const Billing: React.FC = () => {
 
           <div className="grid md:grid-cols-3 gap-6">
             {plans.map((p) => {
-              const featuresList: { label: string; enabled: boolean }[] = [];
+              const formatPlanPrice = (val: number) =>
+                `৳${Math.round(val).toLocaleString("en-US")}`;
+
+              const coreFeatures: { label: string; enabled: boolean }[] = [
+                { label: "QR & Bilingual Menu", enabled: true },
+                { label: "Live Orders & Table Management", enabled: true },
+              ];
+
+              const extraFeatures: { label: string; enabled: boolean }[] = [];
               if (Array.isArray(p.features)) {
-                p.features.forEach((f) => featuresList.push({ label: f, enabled: true }));
+                p.features.forEach((f) => extraFeatures.push({ label: f, enabled: true }));
               } else if (p.features && typeof p.features === "object") {
                 const labels: Record<string, string> = {
                   custom_logo: "Custom Restaurant Logo",
@@ -830,89 +838,118 @@ export const Billing: React.FC = () => {
                   csv_export: "CSV Data Exports",
                 };
                 Object.entries(p.features).forEach(([k, v]) => {
-                  featuresList.push({
+                  const enabled =
+                    k === "activity_history" && p.name === "starter" ? true : Boolean(v);
+                  extraFeatures.push({
                     label: labels[k] || k.replace(/_/g, " "),
-                    enabled: Boolean(v),
+                    enabled,
                   });
                 });
               }
+
+              const featuresList = [...coreFeatures, ...extraFeatures].sort(
+                (a, b) => Number(b.enabled) - Number(a.enabled)
+              );
+
+              const cleanDescription =
+                p.name === "enterprise" &&
+                p.description?.toLowerCase().includes("multi-branch")
+                  ? "High-volume restaurants, food courts, and full audit compliance."
+                  : p.description || "General restaurant management tier.";
+
+              const hasActiveTenants = (p.active_subscribers || 0) > 0;
+
               return (
                 <Card
                   key={p.id}
-                  className={`p-6 flex flex-col justify-between border ${
+                  className={`p-6 flex flex-col justify-between border bg-white ${
                     !p.is_active
-                      ? "opacity-60 bg-bg-subtle border-border"
+                      ? "opacity-60 bg-slate-50 border-slate-200"
                       : p.name === "growth"
-                      ? "ring-2 ring-primary border-primary shadow-md"
-                      : "border-border shadow-xs"
+                      ? "border-indigo-500/70 ring-1 ring-indigo-500/20 shadow-sm"
+                      : "border-slate-200 shadow-xs"
                   }`}
                 >
                   <div className="space-y-4">
-                    <div className="flex items-start justify-between">
+                    <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="flex items-center gap-2">
-                          <h4 className="text-xl font-black text-text">{p.display_name}</h4>
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-bg-subtle text-slate-700 border border-border uppercase">
-                            {p.name}
-                          </span>
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <h4 className="text-xl font-black text-slate-900 tracking-tight">
+                            {p.display_name}
+                          </h4>
+                          {p.name === "growth" && (
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                              Most Popular
+                            </span>
+                          )}
                         </div>
-                        <p className="text-xs text-text-secondary mt-1 min-h-[32px]">
-                          {p.description || "General restaurant management tier."}
+                        <p className="text-xs text-slate-600 mt-1 min-h-[32px]">
+                          {cleanDescription}
                         </p>
                       </div>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          p.is_active ? "bg-success/15 text-success" : "bg-neutral-200 text-neutral-600"
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold shrink-0 ${
+                          p.is_active
+                            ? "bg-emerald-50 text-emerald-700 border border-emerald-200"
+                            : "bg-slate-200 text-slate-700"
                         }`}
                       >
                         {p.is_active ? "ACTIVE" : "ARCHIVED"}
                       </span>
                     </div>
 
-                    <div className="border-t border-b border-border py-3 space-y-1">
+                    <div className="border-t border-b border-slate-200 py-3 space-y-1">
                       <div className="flex items-baseline gap-1">
-                        <span className="text-3xl font-black text-text">
-                          {formatCurrency(p.price_monthly)}
+                        <span className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">
+                          {formatPlanPrice(p.price_monthly)}
                         </span>
-                        <span className="text-xs text-text-secondary font-medium">/month</span>
+                        <span className="text-xs text-slate-600 font-medium">/month</span>
                       </div>
-                      <div className="text-xs text-emerald-600 font-semibold">
-                        Annual: {formatCurrency(p.price_yearly)}/yr (20% off)
+                      <div className="text-xs text-emerald-700 font-semibold tabular-nums">
+                        Annual: {formatPlanPrice(p.price_yearly)}/yr (20% off)
                       </div>
                     </div>
 
                     <div className="grid grid-cols-2 gap-2 text-xs">
-                      <div className="p-2 rounded bg-bg-subtle border border-border">
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                         <span className="text-[10px] uppercase font-bold text-slate-700 block">
                           Table Limit
                         </span>
-                        <span className="font-bold text-text">
+                        <span className="font-bold text-slate-900 tabular-nums">
                           {p.max_tables ? `${p.max_tables} Tables` : "Unlimited"}
                         </span>
                       </div>
-                      <div className="p-2 rounded bg-bg-subtle border border-border">
+                      <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
                         <span className="text-[10px] uppercase font-bold text-slate-700 block">
                           Staff Accounts
                         </span>
-                        <span className="font-bold text-text">
+                        <span className="font-bold text-slate-900 tabular-nums">
                           {p.max_staff ? `${p.max_staff} Staff` : "Unlimited"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="text-xs text-text-secondary">
-                      <span className="font-bold text-text">{p.active_subscribers || 0}</span> active restaurant tenant{(p.active_subscribers || 0) === 1 ? "" : "s"}
+                    <div className="text-xs text-slate-600 tabular-nums">
+                      <span className="font-bold text-slate-900">{p.active_subscribers || 0}</span> active restaurant tenant{(p.active_subscribers || 0) === 1 ? "" : "s"}
                     </div>
 
-                    <ul className="space-y-1.5 text-xs text-text-secondary pt-1">
+                    <ul className="space-y-1.5 text-xs pt-1">
                       {featuresList.map((feat, idx) => (
-                        <li key={idx} className="flex items-start gap-1.5">
+                        <li key={idx} className="flex items-start gap-2">
                           {feat.enabled ? (
-                            <Check className="w-3.5 h-3.5 text-success shrink-0 mt-0.5" />
+                            <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
                           ) : (
-                            <span className="w-3.5 h-3.5 flex items-center justify-center font-bold text-gray-300 shrink-0">✕</span>
+                            <span className="w-3.5 h-3.5 flex items-center justify-center font-bold text-slate-400 shrink-0">
+                              ✕
+                            </span>
                           )}
-                          <span className={feat.enabled ? "text-text font-medium" : "text-slate-600 line-through"}>
+                          <span
+                            className={
+                              feat.enabled
+                                ? "text-slate-800 font-medium"
+                                : "text-slate-400 line-through"
+                            }
+                          >
                             {feat.label}
                           </span>
                         </li>
@@ -920,25 +957,34 @@ export const Billing: React.FC = () => {
                     </ul>
                   </div>
 
-                  <div className="flex items-center gap-2 pt-5 border-t border-border mt-5">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1 text-xs"
-                      icon={<Edit className="w-3.5 h-3.5" />}
+                  <div className="flex items-center gap-2 pt-5 border-t border-slate-200 mt-5">
+                    <button
+                      type="button"
                       onClick={() => handleOpenEditPlan(p)}
+                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition-colors focus:outline-none"
                     >
-                      Edit Plan
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="text-xs"
-                      title={p.is_active ? "Archive this plan" : "Activate this plan"}
+                      <Edit className="w-3.5 h-3.5" />
+                      <span>Edit Plan</span>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={hasActiveTenants}
+                      title={
+                        hasActiveTenants
+                          ? "Cannot delete a plan with active restaurant tenants"
+                          : p.is_active
+                          ? "Archive / delete this plan"
+                          : "Activate this plan"
+                      }
                       onClick={() => handleTogglePlan(p)}
+                      className={`inline-flex items-center justify-center p-2 rounded-lg border text-xs transition-colors focus:outline-none ${
+                        hasActiveTenants
+                          ? "bg-slate-100 border-slate-200 text-slate-400 cursor-not-allowed"
+                          : "bg-white border-slate-300 text-slate-600 hover:border-red-300 hover:bg-red-50 hover:text-red-600"
+                      }`}
                     >
-                      <Archive className="w-3.5 h-3.5" />
-                    </Button>
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </Card>
               );

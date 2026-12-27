@@ -44,7 +44,7 @@ export const PLAN_CONFIGS: Record<PlanSlug, PlanConfig> = {
       delivery_role: false,
       vat_reports: false,
       cash_shifts: false,
-      activity_history: false,
+      activity_history: true,
       pin_void: false,
       audit_logs: false,
       csv_export: false,

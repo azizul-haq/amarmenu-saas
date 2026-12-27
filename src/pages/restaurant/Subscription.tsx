@@ -368,115 +368,92 @@ export const SubscriptionPage: React.FC = () => {
         <div className="grid md:grid-cols-3 gap-6">
           {Object.entries(PLAN_CONFIGS).map(([key, plan]) => {
             const isCurrent = (subscription?.plan_code || "growth") === key;
+            const formatPlanPrice = (val: number) =>
+              `৳${Math.round(val).toLocaleString("en-US")}`;
+
+            const planFeatures = [
+              { label: "QR & Bilingual Menu", enabled: true },
+              { label: "Live Orders & Table Management", enabled: true },
+              { label: "Custom Restaurant Logo", enabled: plan.features.custom_logo },
+              { label: "Order Activity History", enabled: plan.features.activity_history },
+              { label: "Real-time Kitchen KDS", enabled: plan.features.kds },
+              { label: "Delivery Role Dispatch", enabled: plan.features.delivery_role },
+              { label: "NBR Mushak-6.3 VAT", enabled: plan.features.vat_reports },
+              { label: "Cashier Shifts & Z-Report", enabled: plan.features.cash_shifts },
+              { label: "Manager PIN Void", enabled: plan.features.pin_void },
+              { label: "Tamper-Proof Audit Trail", enabled: plan.features.audit_logs },
+              { label: "CSV Data Exports", enabled: plan.features.csv_export },
+            ].sort((a, b) => Number(b.enabled) - Number(a.enabled));
+
             return (
               <Card
                 key={key}
                 className={`p-5 flex flex-col justify-between border ${
                   isCurrent
-                    ? "ring-2 ring-primary border-primary bg-primary/5 shadow-md"
-                    : "border-border bg-white shadow-xs"
+                    ? "ring-1 ring-orange-600 border-orange-600 bg-orange-50/40 shadow-sm"
+                    : "border-slate-200 bg-white shadow-xs"
                 }`}
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <h4 className="font-black text-lg text-text">{plan.name}</h4>
+                    <h4 className="font-black text-lg text-slate-900 tracking-tight">{plan.name}</h4>
                     {isCurrent ? (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-success text-white">
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-600 text-white">
                         CURRENT PLAN
                       </span>
                     ) : key === "growth" ? (
-                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-accent text-white uppercase tracking-wider">
-                        POPULAR
+                      <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-orange-100 text-orange-800 border border-orange-200">
+                        Most Popular
                       </span>
                     ) : null}
                   </div>
 
                   <div className="mb-3">
-                    <span className="text-3xl font-black text-text">
-                      {formatCurrency(plan.priceMonthly)}
+                    <span className="text-3xl font-black text-slate-900 tracking-tight tabular-nums">
+                      {formatPlanPrice(plan.priceMonthly)}
                     </span>
-                    <span className="text-xs text-text-secondary">/mo</span>
-                    <div className="text-xs text-emerald-600 font-semibold mt-0.5">
-                      Annual: {formatCurrency(plan.priceYearly)}/yr (20% off)
+                    <span className="text-xs text-slate-600">/month</span>
+                    <div className="text-xs text-emerald-700 font-semibold mt-0.5 tabular-nums">
+                      Annual: {formatPlanPrice(plan.priceYearly)}/yr (20% off)
                     </div>
                   </div>
 
-                  <div className="p-2.5 rounded-lg bg-bg-subtle border border-border space-y-1.5 text-xs mb-3">
+                  <div className="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-xs mb-3">
                     <div className="flex justify-between font-semibold">
-                      <span className="text-text-secondary">Max Tables:</span>
-                      <span className="text-text font-bold">
+                      <span className="text-slate-600">Max Tables:</span>
+                      <span className="text-slate-900 font-bold tabular-nums">
                         {plan.maxTables ? `${plan.maxTables} Tables` : "Unlimited"}
                       </span>
                     </div>
                     <div className="flex justify-between font-semibold">
-                      <span className="text-text-secondary">Staff Accounts:</span>
-                      <span className="text-text font-bold">
+                      <span className="text-slate-600">Staff Accounts:</span>
+                      <span className="text-slate-900 font-bold tabular-nums">
                         {plan.maxStaff ? `${plan.maxStaff} Staff` : "Unlimited"}
                       </span>
                     </div>
                   </div>
 
-                  <ul className="space-y-1.5 text-xs text-text-secondary py-1">
-                    <li className="flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-success shrink-0" />
-                      <span>Custom Restaurant Logo</span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.kds ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.kds ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.kds ? "text-text" : "line-through text-slate-600"}>
-                        Real-time Kitchen KDS
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.delivery_role ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.delivery_role ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.delivery_role ? "text-text" : "line-through text-slate-600"}>
-                        Delivery Role Dispatch
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.vat_reports ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.vat_reports ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.vat_reports ? "text-text" : "line-through text-slate-600"}>
-                        NBR Mushak-6.3 VAT
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.cash_shifts ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.cash_shifts ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.cash_shifts ? "text-text" : "line-through text-slate-600"}>
-                        Cashier Shifts & Z-Report
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.pin_void ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.pin_void ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.pin_void ? "text-text" : "line-through text-slate-600"}>
-                        Manager PIN Void
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.audit_logs ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.audit_logs ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.audit_logs ? "text-text" : "line-through text-slate-600"}>
-                        Tamper-Proof Audit Trail
-                      </span>
-                    </li>
-                    <li className="flex items-center gap-1.5">
-                      <span className={plan.features.csv_export ? "text-success font-bold" : "text-gray-300"}>
-                        {plan.features.csv_export ? "✓" : "✕"}
-                      </span>
-                      <span className={plan.features.csv_export ? "text-text" : "line-through text-slate-600"}>
-                        CSV Data Exports
-                      </span>
-                    </li>
+                  <ul className="space-y-1.5 text-xs py-1">
+                    {planFeatures.map((feat, idx) => (
+                      <li key={idx} className="flex items-center gap-2">
+                        {feat.enabled ? (
+                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                        ) : (
+                          <span className="w-3.5 h-3.5 flex items-center justify-center font-bold text-slate-400 shrink-0">
+                            ✕
+                          </span>
+                        )}
+                        <span
+                          className={
+                            feat.enabled
+                              ? "text-slate-800 font-medium"
+                              : "line-through text-slate-400"
+                          }
+                        >
+                          {feat.label}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 

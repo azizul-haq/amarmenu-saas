@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { createPortal } from "react-dom";
 import {
   X,
   CreditCard,
@@ -7,8 +8,8 @@ import {
   Smartphone,
   ShieldCheck,
   Check,
+  Loader2,
 } from "lucide-react";
-import { Button } from "../ui";
 import { renewSubscriptionOnline } from "../../services/subscriptionService";
 import { formatCurrency } from "../../utils/helpers";
 
@@ -32,14 +33,14 @@ const PLANS = [
     name: "Growth",
     monthly: 2999,
     yearly: 28788,
-    features: "Up to 50 tables, 15 staff, KDS, Delivery Role, NBR VAT, Shift Management, Activity History",
+    features: "Up to 50 tables, 15 staff, KDS, Delivery Role, NBR VAT, Shift Management",
   },
   {
     code: "enterprise",
     name: "Enterprise",
     monthly: 5999,
     yearly: 57588,
-    features: "Unlimited tables & staff, Manager PIN Void, Tamper Audit, CSV Exports, 24/7 Priority",
+    features: "Unlimited tables & staff, Manager PIN Void, Tamper Audit, CSV Export",
   },
 ] as const;
 
@@ -113,281 +114,338 @@ export const OnlineSubscriptionModal: React.FC<OnlineSubscriptionModalProps> = (
     }
   };
 
-  return (
-    <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-lg border border-slate-200 my-8 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-        {/* Header */}
-        <div className="flex items-center justify-between p-5 border-b border-slate-100 bg-gradient-to-r from-orange-500 to-amber-500 text-white">
-          <div className="flex items-center gap-2.5">
-            <div className="p-1.5 bg-white/20 rounded-lg">
-              <Zap className="w-5 h-5 text-white" />
+  const modalContent = (
+    <div className="fixed inset-0 z-[100] bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl border border-slate-200 max-h-[90vh] flex flex-col overflow-hidden">
+        {/* Fixed Header */}
+        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+              <Zap className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-bold text-lg leading-tight">Instant Online Subscription Renewal</h3>
-              <p className="text-xs text-orange-100">Zero waiting time — instant activation & receipt</p>
+              <h3 className="font-bold text-base text-slate-900 tracking-tight leading-tight">
+                Instant Online Subscription Renewal
+              </h3>
+              <p className="text-xs text-slate-600">
+                Immediate activation and official paid invoice
+              </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-white/80 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors focus:outline-none"
+            aria-label="Close modal"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Content */}
-        <form onSubmit={handlePayAndActivate} className="p-6 space-y-5">
-          {successData ? (
-            <div className="py-8 text-center space-y-3">
-              <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center animate-bounce">
-                <Check className="w-8 h-8 stroke-[3]" />
-              </div>
-              <h4 className="font-bold text-slate-900 text-xl">Subscription Activated & Paid!</h4>
-              <p className="text-sm text-slate-600">
-                Invoice <strong>#{successData.invoice_number}</strong> for{" "}
-                <span className="text-emerald-600 font-bold">{formatCurrency(successData.amount)}</span>{" "}
-                has been marked as <strong>PAID</strong>.
-              </p>
-              <div className="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 inline-block font-mono">
-                Your restaurant subscription is now active. Refreshing dashboard...
-              </div>
+        {/* Body + Fixed Footer */}
+        {successData ? (
+          <div className="overflow-y-auto px-6 py-10 flex-1 text-center space-y-3">
+            <div className="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
+              <Check className="w-7 h-7 stroke-[3]" />
             </div>
-          ) : (
-            <>
+            <h4 className="font-bold text-slate-900 text-lg tracking-tight">
+              Subscription Activated &amp; Paid
+            </h4>
+            <p className="text-sm text-slate-600">
+              Invoice <strong className="font-mono">#{successData.invoice_number}</strong> for{" "}
+              <span className="text-emerald-700 font-bold tabular-nums">
+                {formatCurrency(successData.amount)}
+              </span>{" "}
+              has been marked as <strong>PAID</strong>.
+            </p>
+            <div className="text-xs text-slate-600 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200 inline-block font-mono">
+              Refreshing dashboard...
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handlePayAndActivate} className="flex flex-col flex-1 min-h-0">
+            {/* Scrollable Body */}
+            <div className="overflow-y-auto px-6 py-5 flex-1 space-y-4">
               {error && (
-                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-lg text-sm flex items-center gap-2">
+                <div className="p-3 bg-rose-50 border border-rose-200 text-rose-700 rounded-lg text-xs flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500" />
                   <span>{error}</span>
                 </div>
               )}
 
-              {/* Step 1: Select Plan */}
-              <div>
-                <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
-                  1. Select Plan Tier
-                </label>
-                <div className="grid grid-cols-3 gap-2">
-                  {PLANS.map((plan) => (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+                {/* Left Column: Plan & Summary */}
+                <div className="md:col-span-5 space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                      1. Select Plan
+                    </label>
+                    <div className="space-y-2">
+                      {PLANS.map((plan) => {
+                        const isSelected = selectedPlan === plan.code;
+                        return (
+                          <button
+                            key={plan.code}
+                            type="button"
+                            onClick={() => setSelectedPlan(plan.code)}
+                            className={`w-full px-3.5 py-2.5 rounded-xl border text-left transition-all flex items-center justify-between focus:outline-none ${
+                              isSelected
+                                ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
+                                : "border-slate-200 hover:border-slate-300 bg-white"
+                            }`}
+                          >
+                            <span className="font-bold text-sm text-slate-900">{plan.name}</span>
+                            <span className="text-xs font-bold text-slate-900 tabular-nums">
+                              {formatCurrency(billingCycle === "yearly" ? plan.yearly / 12 : plan.monthly)}
+                              <span className="text-[10px] text-slate-600 font-normal">/mo</span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-[11px] text-slate-600 mt-2 leading-relaxed">
+                      {planInfo.features}
+                    </p>
+                  </div>
+
+                  {/* Billing Cycle Toggle */}
+                  <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-medium">
                     <button
-                      key={plan.code}
                       type="button"
-                      onClick={() => setSelectedPlan(plan.code)}
-                      className={`p-3 rounded-xl border text-left transition-all ${
-                        selectedPlan === plan.code
-                          ? "border-orange-500 bg-orange-50/60 ring-2 ring-orange-400/30 shadow-sm"
-                          : "border-slate-200 hover:border-slate-300 bg-white"
+                      onClick={() => setBillingCycle("monthly")}
+                      className={`flex-1 py-1.5 rounded-lg text-center transition-colors focus:outline-none ${
+                        billingCycle === "monthly"
+                          ? "bg-white text-slate-900 font-bold shadow-sm"
+                          : "text-slate-600 hover:text-slate-900"
                       }`}
                     >
-                      <div className="font-bold text-sm text-slate-900">{plan.name}</div>
-                      <div className="text-xs text-orange-600 font-bold mt-1">
-                        {formatCurrency(billingCycle === "yearly" ? plan.yearly / 12 : plan.monthly)}
-                        <span className="text-[10px] text-slate-600 font-normal">/mo</span>
-                      </div>
+                      Monthly
                     </button>
-                  ))}
-                </div>
-                <p className="text-[11px] text-slate-500 mt-1.5 italic">
-                  {planInfo.features}
-                </p>
-              </div>
+                    <button
+                      type="button"
+                      onClick={() => setBillingCycle("yearly")}
+                      className={`flex-1 py-1.5 rounded-lg text-center transition-colors flex items-center justify-center gap-1.5 focus:outline-none ${
+                        billingCycle === "yearly"
+                          ? "bg-white text-slate-900 font-bold shadow-sm"
+                          : "text-slate-600 hover:text-slate-900"
+                      }`}
+                    >
+                      <span>Yearly</span>
+                      <span className="bg-emerald-100 text-emerald-700 text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                        Save 20%
+                      </span>
+                    </button>
+                  </div>
 
-              {/* Billing Cycle Toggle */}
-              <div className="flex bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-medium">
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("monthly")}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition-colors ${
-                    billingCycle === "monthly"
-                      ? "bg-white text-slate-900 font-bold shadow-sm"
-                      : "text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  Monthly Billing
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setBillingCycle("yearly")}
-                  className={`flex-1 py-1.5 rounded-lg text-center transition-colors ${
-                    billingCycle === "yearly"
-                      ? "bg-white text-slate-900 font-bold shadow-sm"
-                      : "text-slate-500 hover:text-slate-800"
-                  }`}
-                >
-                  Yearly Billing (Save 20%) 🎉
-                </button>
-              </div>
-
-              {/* Step 2: Payment Gateway */}
-              <div className="space-y-3">
-                <div className="flex items-center justify-between">
-                  <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-                    2. Instant Payment Gateway
-                  </label>
-                  <span className="text-xs font-bold text-orange-600">
-                    Payable: {formatCurrency(payableAmount)}
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-3 gap-2 text-xs">
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("bkash")}
-                    className={`py-2 px-3 rounded-xl border font-bold text-center flex flex-col items-center justify-center gap-1 transition-all ${
-                      paymentMethod === "bkash"
-                        ? "border-[#E2136E] bg-[#E2136E]/10 text-[#E2136E] ring-2 ring-[#E2136E]/20"
-                        : "border-slate-200 text-slate-600 hover:border-slate-300"
-                    }`}
-                  >
-                    <Smartphone className="w-4 h-4" />
-                    bKash Direct
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("nagad")}
-                    className={`py-2 px-3 rounded-xl border font-bold text-center flex flex-col items-center justify-center gap-1 transition-all ${
-                      paymentMethod === "nagad"
-                        ? "border-[#F7941D] bg-[#F7941D]/10 text-[#F7941D] ring-2 ring-[#F7941D]/20"
-                        : "border-slate-200 text-slate-600 hover:border-slate-300"
-                    }`}
-                  >
-                    <Smartphone className="w-4 h-4" />
-                    Nagad Direct
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setPaymentMethod("sslcommerz")}
-                    className={`py-2 px-3 rounded-xl border font-bold text-center flex flex-col items-center justify-center gap-1 transition-all ${
-                      paymentMethod === "sslcommerz"
-                        ? "border-blue-600 bg-blue-50 text-blue-700 ring-2 ring-blue-500/20"
-                        : "border-slate-200 text-slate-600 hover:border-slate-300"
-                    }`}
-                  >
-                    <CreditCard className="w-4 h-4" />
-                    Card / SSLCommerz
-                  </button>
-                </div>
-
-                {/* Gateway Simulated Fields */}
-                {paymentMethod === "bkash" || paymentMethod === "nagad" ? (
-                  <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
-                    <div className="flex items-center justify-between text-slate-700 font-semibold">
-                      <span>{paymentMethod === "bkash" ? "bKash Online Checkout" : "Nagad Payment Gateway"}</span>
-                      <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                        Sandbox Ready
+                  {/* Total Payable Summary */}
+                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                    <div>
+                      <span className="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block">
+                        Total Payable
+                      </span>
+                      <span className="text-[11px] text-slate-600 capitalize">
+                        {planInfo.name} • {billingCycle}
                       </span>
                     </div>
+                    <span className="text-lg font-black text-slate-900 tracking-tight tabular-nums">
+                      {formatCurrency(payableAmount)}
+                    </span>
+                  </div>
+                </div>
 
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">
-                        Wallet Account Number
-                      </label>
-                      <input
-                        type="text"
-                        value={mobileNumber}
-                        onChange={(e) => setMobileNumber(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
-                        placeholder="017XXXXXXXX"
-                      />
+                {/* Right Column: Payment Details */}
+                <div className="md:col-span-7 space-y-3.5">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-2">
+                      2. Payment Method
+                    </label>
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("bkash")}
+                        className={`py-2 px-2.5 rounded-xl border font-semibold text-center flex flex-col items-center justify-center gap-1 transition-all focus:outline-none ${
+                          paymentMethod === "bkash"
+                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
+                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                        }`}
+                      >
+                        <Smartphone className="w-4 h-4 text-[#E2136E]" />
+                        <span>bKash</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("nagad")}
+                        className={`py-2 px-2.5 rounded-xl border font-semibold text-center flex flex-col items-center justify-center gap-1 transition-all focus:outline-none ${
+                          paymentMethod === "nagad"
+                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
+                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                        }`}
+                      >
+                        <Smartphone className="w-4 h-4 text-[#F7941D]" />
+                        <span>Nagad</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setPaymentMethod("sslcommerz")}
+                        className={`py-2 px-2.5 rounded-xl border font-semibold text-center flex flex-col items-center justify-center gap-1 transition-all focus:outline-none ${
+                          paymentMethod === "sslcommerz"
+                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
+                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                        }`}
+                      >
+                        <CreditCard className="w-4 h-4 text-slate-700" />
+                        <span>Card / SSL</span>
+                      </button>
                     </div>
+                  </div>
 
-                    <div className="grid grid-cols-2 gap-2">
+                  {/* Gateway Fields */}
+                  {paymentMethod === "bkash" || paymentMethod === "nagad" ? (
+                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
+                      <div className="flex items-center justify-between text-slate-800 font-semibold">
+                        <span>
+                          {paymentMethod === "bkash" ? "bKash Online Checkout" : "Nagad Payment Gateway"}
+                        </span>
+                        <span className="text-[10px] font-medium text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded">
+                          Test Mode
+                        </span>
+                      </div>
+
                       <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">
-                          OTP Verification
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Wallet Account Number
                         </label>
                         <input
                           type="text"
-                          value={otp}
-                          onChange={(e) => setOtp(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
-                          placeholder="123456"
+                          value={mobileNumber}
+                          onChange={(e) => setMobileNumber(e.target.value)}
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                          placeholder="017XXXXXXXX (Test wallet)"
                         />
                       </div>
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">
-                          Wallet PIN
-                        </label>
-                        <input
-                          type="password"
-                          value={pin}
-                          onChange={(e) => setPin(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-orange-500"
-                          placeholder="****"
-                        />
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            OTP Verification
+                          </label>
+                          <input
+                            type="text"
+                            value={otp}
+                            onChange={(e) => setOtp(e.target.value)}
+                            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                            placeholder="6-digit OTP"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            Wallet PIN
+                          </label>
+                          <input
+                            type="password"
+                            value={pin}
+                            onChange={(e) => setPin(e.target.value)}
+                            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                            placeholder="4-digit PIN"
+                          />
+                        </div>
                       </div>
                     </div>
+                  ) : (
+                    <div className="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
+                      <div className="flex items-center justify-between text-slate-800 font-semibold">
+                        <span>SSLCommerz Card Gateway</span>
+                        <span className="text-[10px] font-medium text-slate-600 bg-slate-200/70 px-2 py-0.5 rounded">
+                          Test Mode
+                        </span>
+                      </div>
+
+                      <div>
+                        <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                          Card Number
+                        </label>
+                        <input
+                          type="text"
+                          value={cardNumber}
+                          onChange={(e) => setCardNumber(e.target.value)}
+                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                          placeholder="4242 •••• •••• 4242"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            Expiry
+                          </label>
+                          <input
+                            type="text"
+                            value={cardExpiry}
+                            onChange={(e) => setCardExpiry(e.target.value)}
+                            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                            placeholder="MM/YY"
+                          />
+                        </div>
+                        <div>
+                          <label className="block text-[11px] font-semibold text-slate-700 mb-1">
+                            CVV / CVC
+                          </label>
+                          <input
+                            type="password"
+                            value={cardCvv}
+                            onChange={(e) => setCardCvv(e.target.value)}
+                            className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                            placeholder="123"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Security Note */}
+                  <div className="flex items-center gap-2 text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                    <ShieldCheck className="w-4 h-4 text-slate-700 shrink-0" />
+                    <span>
+                      Immediate activation: an official paid invoice is issued instantly upon payment.
+                    </span>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Fixed Footer */}
+            <div className="px-6 py-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={onClose}
+                disabled={processing}
+                className="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition-colors disabled:opacity-50 focus:outline-none"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={processing}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 focus:outline-none tabular-nums"
+              >
+                {processing ? (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <span>Processing...</span>
+                  </>
                 ) : (
-                  <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
-                    <div className="flex items-center justify-between text-slate-700 font-semibold">
-                      <span>SSLCommerz Card Gateway (Visa / Mastercard)</span>
-                      <span className="text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                        PCI-DSS Compliant
-                      </span>
-                    </div>
-
-                    <div>
-                      <label className="block text-[11px] font-medium text-slate-600 mb-1">Card Number</label>
-                      <input
-                        type="text"
-                        value={cardNumber}
-                        onChange={(e) => setCardNumber(e.target.value)}
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
-                      />
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-2">
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">Expiry</label>
-                        <input
-                          type="text"
-                          value={cardExpiry}
-                          onChange={(e) => setCardExpiry(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
-                          placeholder="MM/YY"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-[11px] font-medium text-slate-600 mb-1">CVV / CVC</label>
-                        <input
-                          type="password"
-                          value={cardCvv}
-                          onChange={(e) => setCardCvv(e.target.value)}
-                          className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs"
-                          placeholder="123"
-                        />
-                      </div>
-                    </div>
-                  </div>
+                  <>
+                    <Zap className="w-4 h-4" />
+                    <span>Pay {formatCurrency(payableAmount)} &amp; Activate</span>
+                  </>
                 )}
-              </div>
-
-              {/* Security info */}
-              <div className="flex items-center gap-2 text-[11px] text-slate-500 bg-amber-50/60 p-2.5 rounded-lg border border-amber-200/60">
-                <ShieldCheck className="w-4 h-4 text-amber-600 shrink-0" />
-                <span>
-                  Immediate activation: An official paid invoice is issued instantly and credited to SaaS platform revenue.
-                </span>
-              </div>
-
-              {/* Actions */}
-              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
-                <Button type="button" variant="outline" onClick={onClose} disabled={processing}>
-                  Cancel
-                </Button>
-                <Button
-                  type="submit"
-                  icon={<Zap className="w-4 h-4 text-white" />}
-                  loading={processing}
-                  className="bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-700 hover:to-amber-700 text-white font-bold shadow-sm"
-                >
-                  Pay {formatCurrency(payableAmount)} & Activate
-                </Button>
-              </div>
-            </>
-          )}
-        </form>
+              </button>
+            </div>
+          </form>
+        )}
       </div>
     </div>
   );
+
+  return createPortal(modalContent, document.body);
 };

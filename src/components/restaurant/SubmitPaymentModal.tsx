@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { createPortal } from "react-dom";
 import {
   X,
-  CreditCard,
   Send,
   CheckCircle2,
   AlertTriangle,
@@ -124,9 +123,11 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
         {/* Fixed Header */}
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between shrink-0 bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
-              <CreditCard className="w-4 h-4" />
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="AmarMenu"
+              className="w-10 h-10 rounded-xl shadow-sm flex-shrink-0"
+            />
             <div>
               <h3 className="font-bold text-base text-slate-900 tracking-tight leading-tight">
                 Manual Payment &amp; TrxID Verification
@@ -181,8 +182,8 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                             onClick={() => setSelectedPlan(plan.code)}
                             className={`w-full px-3.5 py-2.5 rounded-xl border text-left transition-all flex items-center justify-between focus:outline-none ${
                               isSelected
-                                ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900"
-                                : "border-slate-200 hover:border-slate-300 bg-white"
+                                ? "border-orange-600 bg-orange-50/60 text-orange-950 ring-1 ring-orange-600"
+                                : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
                             }`}
                           >
                             <span className="font-bold text-sm text-slate-900">{plan.name}</span>
@@ -222,14 +223,14 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       }`}
                     >
                       <span>Yearly</span>
-                      <span className="bg-emerald-100 text-emerald-700 text-[10px] font-semibold px-1.5 py-0.5 rounded-full">
+                      <span className="bg-emerald-100 text-emerald-700 text-[10px] font-semibold px-1.5 py-0.5 rounded-md">
                         Save 20%
                       </span>
                     </button>
                   </div>
 
                   {/* Total Payable Summary */}
-                  <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+                  <div className="p-3.5 rounded-xl bg-orange-50/40 border border-orange-200/70 flex items-center justify-between">
                     <div>
                       <span className="text-[11px] font-semibold text-slate-700 uppercase tracking-wider block">
                         Total Payable
@@ -252,7 +253,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       Send Exact Amount to Merchant Account
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                      <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
                         <div className="min-w-0">
                           <span className="font-bold text-[#E2136E] block text-[11px]">
                             bKash (Merchant)
@@ -264,7 +265,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopyMerchant("bkash", "01700000000")}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors shrink-0 focus:outline-none"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors shrink-0 focus:outline-none"
                           title="Copy bKash merchant number"
                         >
                           {copiedMerchant === "bkash" ? (
@@ -281,7 +282,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                         </button>
                       </div>
 
-                      <div className="p-2.5 bg-white rounded-lg border border-slate-200 flex items-center justify-between gap-2">
+                      <div className="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
                         <div className="min-w-0">
                           <span className="font-bold text-[#F7941D] block text-[11px]">
                             Nagad (Merchant)
@@ -293,7 +294,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                         <button
                           type="button"
                           onClick={() => handleCopyMerchant("nagad", "01800000000")}
-                          className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors shrink-0 focus:outline-none"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 transition-colors shrink-0 focus:outline-none"
                           title="Copy Nagad merchant number"
                         >
                           {copiedMerchant === "nagad" ? (
@@ -321,10 +322,10 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setPaymentMethod("bkash")}
-                        className={`py-2 px-3 rounded-xl border font-semibold text-center transition-all focus:outline-none ${
+                        className={`py-2 px-3 rounded-lg border font-semibold text-center transition-all focus:outline-none ${
                           paymentMethod === "bkash"
-                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
-                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                            ? "border-orange-600 bg-orange-50/60 text-orange-950 ring-1 ring-orange-600"
+                            : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
                         }`}
                       >
                         bKash
@@ -332,10 +333,10 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setPaymentMethod("nagad")}
-                        className={`py-2 px-3 rounded-xl border font-semibold text-center transition-all focus:outline-none ${
+                        className={`py-2 px-3 rounded-lg border font-semibold text-center transition-all focus:outline-none ${
                           paymentMethod === "nagad"
-                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
-                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                            ? "border-orange-600 bg-orange-50/60 text-orange-950 ring-1 ring-orange-600"
+                            : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
                         }`}
                       >
                         Nagad
@@ -343,10 +344,10 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setPaymentMethod("bank_transfer")}
-                        className={`py-2 px-3 rounded-xl border font-semibold text-center transition-all focus:outline-none ${
+                        className={`py-2 px-3 rounded-lg border font-semibold text-center transition-all focus:outline-none ${
                           paymentMethod === "bank_transfer"
-                            ? "border-slate-900 bg-slate-50 ring-1 ring-slate-900 text-slate-900"
-                            : "border-slate-200 text-slate-600 hover:border-slate-300 bg-white"
+                            ? "border-orange-600 bg-orange-50/60 text-orange-950 ring-1 ring-orange-600"
+                            : "border-slate-200 bg-white hover:border-slate-300 text-slate-700"
                         }`}
                       >
                         Bank / Other
@@ -365,7 +366,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                       value={transactionId}
                       onChange={(e) => setTransactionId(e.target.value.toUpperCase())}
                       placeholder="e.g. 9JK82HF4A2"
-                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono uppercase text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                      className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono uppercase text-xs text-slate-900 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:outline-none"
                     />
                   </div>
 
@@ -380,7 +381,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                         value={senderNumber}
                         onChange={(e) => setSenderNumber(e.target.value)}
                         placeholder="01712345678"
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-mono text-xs text-slate-900 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:outline-none"
                       />
                     </div>
                     <div>
@@ -392,7 +393,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="e.g. Personal bKash"
-                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/20"
+                        className="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 focus:ring-2 focus:ring-orange-500/20 focus:border-orange-500 focus:outline-none"
                       />
                     </div>
                   </div>
@@ -413,7 +414,7 @@ export const SubmitPaymentModal: React.FC<SubmitPaymentModalProps> = ({
               <button
                 type="submit"
                 disabled={submitting || !transactionId}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-50 focus:outline-none"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-600 hover:bg-orange-700 text-white shadow-sm text-sm font-semibold transition-colors disabled:opacity-50 focus:outline-none"
               >
                 {submitting ? (
                   <>

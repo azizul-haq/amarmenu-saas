@@ -40,7 +40,7 @@ export const PLAN_CONFIGS: Record<PlanSlug, PlanConfig> = {
     maxStaff: 5,
     features: {
       custom_logo: true,
-      kds: false,
+      kds: true,
       delivery_role: false,
       vat_reports: false,
       cash_shifts: false,

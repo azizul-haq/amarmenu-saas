@@ -839,7 +839,9 @@ export const Billing: React.FC = () => {
                 };
                 Object.entries(p.features).forEach(([k, v]) => {
                   const enabled =
-                    k === "activity_history" && p.name === "starter" ? true : Boolean(v);
+                    (k === "activity_history" || k === "kds") && p.name === "starter"
+                      ? true
+                      : Boolean(v);
                   extraFeatures.push({
                     label: labels[k] || k.replace(/_/g, " "),
                     enabled,
